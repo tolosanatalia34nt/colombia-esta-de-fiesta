@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Carnaval de Negros y Blancos | Colombia Est&aacute; de Fiesta
+  </title>
+  
+ <style>
+        /* =========================================
+           CONFIGURACIÓN GENERAL
+        ========================================= */
+
+        :root {
+            --verde: #00A94F;
+            --fucsia: #F50076;
+            --amarillo: #FFD600;
+            --naranja: #FF6D00;
+            --fondo: #FFF8FC;
+            --texto: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* =========================================
+           MENÚ PRINCIPAL
+        ========================================= */
+
+        .barra-navegacion {
+            width: 100%;
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 7%;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--fucsia);
+        }
+
+        .logo img {
+            width: 170px;
+            height: auto;
+            display: block;
+        }
+
+        .logo-texto {
+            color: var(--verde);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .menu a:hover,
+        .menu a.activo {
+            color: var(--fucsia);
+        }
+
+        .menu a.activo::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            border-radius: 3px;
+            background-color: var(--fucsia);
+        }
+
+
+        .selector-idioma select {
+            border: 1px solid #e8c7d8;
+            border-radius: 8px;
+            padding: 9px 12px;
+            background: #fff;
+            color: #333;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .selector-idioma select:focus { outline: 2px solid var(--fucsia); outline-offset: 2px; }
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+
+        /* =========================================
+           ENCABEZADO / HERO
+        ========================================= */
+
+        .hero {
+            background:
+                radial-gradient(circle at 12% 20%, rgba(255, 214, 0, 0.95) 0 5%, transparent 5.5%),
+                radial-gradient(circle at 88% 78%, rgba(255, 255, 255, 0.28) 0 11%, transparent 11.5%),
+                linear-gradient(125deg, #00A94F 0%, #00AFA6 38%, #F50076 78%, #FF6D00 100%);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "✿";
+            position: absolute;
+            color: rgba(255, 255, 255, 0.22);
+            font-size: 150px;
+            line-height: 1;
+        }
+
+        .hero::before {
+            left: 4%;
+            bottom: -25px;
+            transform: rotate(-18deg);
+        }
+
+        .hero::after {
+            right: 5%;
+            top: 5px;
+            transform: rotate(18deg);
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.1;
+            margin-bottom: 18px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 760px;
+            margin: auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .etiqueta-hero {
+            display: inline-block;
+            padding: 7px 16px;
+            margin-bottom: 20px;
+            background: var(--amarillo);
+            color: #263238;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================================
+           CONTENEDOR Y SECCIONES
+        ========================================= */
+
+        .contenedor {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        section.contenido {
+            padding: 60px 0;
+            border-bottom: 1px solid #F3DCE8;
+        }
+
+        section.contenido h2 {
+            color: var(--fucsia);
+            font-size: clamp(28px, 3vw, 36px);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        section.contenido h3 {
+            color: var(--verde);
+            font-size: 23px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            max-width: 800px;
+            color: #555555;
+        }
+
+        /* =========================================
+           BLOQUE DESTACADO
+        ========================================= */
+
+        .destacado {
+            background: linear-gradient(135deg, #E6FFEF, #FFE2F1 65%, #FFF4C2);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 1px solid #FFD1E7;
+        }
+
+        .destacado h3 {
+            margin-top: 0 !important;
+            color: #D90068 !important;
+        }
+
+        .reconocimiento {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .imagen-reconocimiento {
+            width: 40%;
+            flex-shrink: 0;
+        }
+
+        .imagen-reconocimiento img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .texto-reconocimiento {
+            width: 60%;
+            text-align: left;
+        }
+
+        .texto-reconocimiento h3 {
+            margin-top: 0;
+            color: var(--fucsia);
+            font-size: 28px;
+        }
+
+        .texto-reconocimiento p {
+            text-align: left;
+        }
+
+        /* =========================================
+           TARJETAS
+        ========================================= */
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            align-items: start;
+        }
+
+        .tarjeta {
+            background-color: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #F4D5E5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 0;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(245, 0, 118, 0.15);
+        }
+
+        .tarjeta .icono {
+            width: 100%;
+            height: 220px;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #C7FFD9, #FFD4EA, #FFF0A8);
+        }
+
+        .tarjeta .icono img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .tarjeta h3 {
+            margin: 18px 20px 10px;
+            color: var(--fucsia);
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .tarjeta p {
+            margin: 0 20px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* =========================================
+           HISTORIA
+        ========================================= */
+
+        .historia {
+            border-left: 5px solid var(--fucsia);
+            padding-left: 25px;
+            margin-top: 30px;
+        }
+
+        .historia-item {
+            margin-bottom: 25px;
+            padding: 5px 0 5px 15px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .historia-item strong {
+            color: var(--fucsia);
+            font-size: 21px;
+        }
+
+        /* =========================================
+           ELEMENTOS Y TRADICIONES
+        ========================================= */
+
+        .lista-vestuario {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .elemento-vestuario {
+            background-color: #FFFFFF;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #F4D5E5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        .elemento-vestuario img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .elemento-vestuario p {
+            text-align: center;
+            margin: 0;
+            font-weight: bold;
+            color: var(--verde);
+        }
+
+        /* =========================================
+           REFERENCIAS
+        ========================================= */
+
+        .referencias {
+            background: linear-gradient(135deg, #183B2B, #202020);
+            color: #FFFFFF;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+        }
+
+        .referencias h2 {
+            color: var(--amarillo) !important;
+        }
+
+        .referencias a {
+            color: #FFE66D;
+            word-break: break-word;
+        }
+
+        .referencias li {
+            margin: 0 0 18px 22px;
+        }
+
+        /* =========================================
+           BOTÓN VOLVER
+        ========================================= */
+
+        .volver {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .boton-volver {
+            display: inline-block;
+            background: linear-gradient(120deg, var(--fucsia), #FF6D00);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 18px rgba(245, 0, 118, 0.2);
+        }
+
+        .boton-volver:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(245, 0, 118, 0.28);
+        }
+
+        /* =========================================
+           PIE DE PÁGINA
+        ========================================= */
+
+        footer {
+            background-color: #173D2D;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            text-align: center;
+            margin: 5px 0;
+        }
+
+        /* =========================================
+           DISEÑO RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .tarjetas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .lista-vestuario {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .barra-navegacion {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .menu {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .reconocimiento {
+                flex-direction: column;
+            }
+
+            .imagen-reconocimiento,
+            .texto-reconocimiento {
+                width: 100%;
+            }
+
+            .imagen-reconocimiento img {
+                height: auto;
+                max-height: 320px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tarjetas,
+            .lista-vestuario {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 20px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .destacado,
+            .referencias {
+                padding: 22px;
+            }
+        }
+    
+/* Ajustes para conservar la diagramación de la Feria de las Flores */
+.contenedor > section { padding: 60px 0; border-bottom: 1px solid #F3DCE8; }
+.contenedor > section > h2 { color: var(--fucsia); font-size: clamp(28px, 3vw, 36px); margin-bottom: 20px; line-height: 1.2; }
+.contenedor > section > h3 { color: var(--verde); font-size: 23px; margin-top: 25px; margin-bottom: 10px; }
+.contenedor .nota-programacion { margin-top: 20px; padding: 18px 22px; border-left: 5px solid var(--naranja); background: #fff; border-radius: 10px; }
+.agenda-2027 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:25px; }
+.agenda-2027 article { background:#fff; border:1px solid #F4D5E5; border-radius:16px; padding:22px; box-shadow:0 5px 15px rgba(0,0,0,.07); }
+.agenda-2027 article strong { display:block; color:var(--fucsia); margin-bottom:10px; }
+.agenda-2027 article p { margin:0; text-align:left; font-size:14px; }
+.centenario-2027 { padding:30px; border-radius:20px; background:linear-gradient(135deg,#E6FFEF,#FFE2F1 65%,#FFF4C2); border:1px solid #FFD1E7; margin-top:25px; }
+.etiqueta-centenario { display:inline-block; padding:7px 16px; background:var(--amarillo); color:#263238; border-radius:30px; font-weight:800; font-size:13px; letter-spacing:1px; margin-bottom:15px; }
+.centenario-2027 h3 { color:#D90068; margin:0 0 12px; }
+.centenario-2027 p:last-child { margin-bottom:0; }
+.destacado .reconocimiento { display:flex; align-items:center; gap:35px; }
+.destacado .imagen-reconocimiento { width:40%; flex-shrink:0; }
+.destacado .imagen-reconocimiento img { width:100%; height:280px; object-fit:cover; border-radius:18px; display:block; }
+.destacado .texto-reconocimiento { width:60%; }
+.tarjeta .icono { display:flex; align-items:center; justify-content:center; }
+.historia { margin-top:30px; }
+.lista-vestuario { margin-top:30px; }
+.referencias a { color:#FFE66D; }
+@media (max-width:900px) { .agenda-2027 {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:600px) { .agenda-2027 {grid-template-columns:1fr;} .destacado .reconocimiento {flex-direction:column;} .destacado .imagen-reconocimiento,.destacado .texto-reconocimiento {width:100%;} .destacado .imagen-reconocimiento img {height:auto;max-height:320px;} }
+</style>\n </head>
+ <body>
+  <header class="barra-navegacion">
+
+    <div class="logo">
+
+            <!-- EL LOGO REGRESA AL INICIO -->
+
+            <a href="index.html">
+
+                <img
+                    src="images/logo.png"
+                    alt="Colombia Está de Fiesta">
+
+            </a>
+
+        </div>
+   <div class="logo"><a class="logo-texto" href="index.html"></a></div>
+   <nav class="menu">
+    <a href="index.html">
+     Inicio
+    </a>
+    <a class="activo" href="carnaval-negros-blancos.html">
+     Festividades
+    </a>
+    <a href="colombia.html">
+     Colombia
+    </a>
+    <div class="selector-idioma">
+      <select id="selector-idioma" aria-label="Seleccionar idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+   </nav>
+  </header>
+  <section class="hero">
+   <h1>
+    Carnaval de Negros y Blancos
+   </h1>
+   <p>
+    &iexcl;Pasto celebra un siglo de historia, creatividad y tradici&oacute;n! &middot; Edici&oacute;n Centenario 2027
+   </p>
+  </section>
+  <main class="contenedor">
+   <section class="contenido" id="que-es">
+    <h2>
+     &iquest;Qu&eacute; es el Carnaval de Negros y Blancos?
+    </h2>
+    <p>
+     El Carnaval de Negros y Blancos es una celebraci&oacute;n cultural que se realiza en San Juan de Pasto, en el departamento de Nari&ntilde;o, al sur de Colombia. Re&uacute;ne expresiones art&iacute;sticas, m&uacute;sica, danza, comparsas, carrozas y juegos colectivos que convocan a habitantes y visitantes.
+    </p>
+    <p>
+     La fiesta destaca la diversidad cultural de la regi&oacute;n y la participaci&oacute;n comunitaria. Sus actividades combinan tradiciones locales, creatividad popular y manifestaciones art&iacute;sticas que se preparan durante buena parte del a&ntilde;o.
+    </p>
+    <div class="destacado">
+     <div class="reconocimiento">
+      <div class="imagen-reconocimiento">
+       <img alt="Celebraci&oacute;n del Carnaval de Negros y Blancos" src="images/Carnaval de blancos y negros/Carnaval de Negros y Blancos en Pasto.png"/>
+      </div>
+      <div class="texto-reconocimiento">
+       <h3>
+        Reconocimiento cultural
+       </h3>
+       <p>
+        El Carnaval de Negros y Blancos fue inscrito por la UNESCO en la Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad en 2009.
+       </p>
+       <p>
+        Este reconocimiento destaca el valor de sus pr&aacute;cticas culturales, la participaci&oacute;n colectiva y la transmisi&oacute;n de saberes entre generaciones.
+       </p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="centenario-2027">
+    <h2>
+     Edici&oacute;n Centenario 2027
+    </h2>
+    <div class="centenario-2027">
+     <span class="etiqueta-centenario">
+      100 A&Ntilde;OS &middot; UNA HISTORIA DE TODOS
+     </span>
+     <h3>
+      Un carnaval que celebra su memoria y mira al futuro
+     </h3>
+     <p>
+      La edici&oacute;n 2027 se proyecta como una conmemoraci&oacute;n del centenario de la historia moderna del Carnaval. La celebraci&oacute;n pone en valor a los artesanos, artistas, colectivos, m&uacute;sicos y comunidades que han mantenido viva esta manifestaci&oacute;n cultural.
+     </p>
+     <p>
+      La organizaci&oacute;n ha presentado la l&iacute;nea gr&aacute;fica conmemorativa &ldquo;100 a&ntilde;os, una historia de todos&rdquo;. La agenda cultural y los detalles de los desfiles deben confirmarse en los canales oficiales a medida que se publiquen.
+     </p>
+    </div>
+    <h3>
+     Fechas tradicionales previstas para enero de 2027
+    </h3>
+    <div class="agenda-2027">
+     <article>
+      <strong>
+       2 de enero &middot; Carnavalito
+      </strong>
+      <p>
+       Actividades familiares y espacio para la creatividad de ni&ntilde;as y ni&ntilde;os; inicio de eventos en plazas y tablados.
+      </p>
+     </article>
+     <article>
+      <strong>
+       3 de enero &middot; Colectivos coreogr&aacute;ficos
+      </strong>
+      <p>
+       Desfiles de danza y m&uacute;sica inspirados en la tradici&oacute;n andina.
+      </p>
+     </article>
+     <article>
+      <strong>
+       4 de enero &middot; Familia Casta&ntilde;eda
+      </strong>
+      <p>
+       Desfile tradicional que evoca personajes, memoria rural y urbana de la regi&oacute;n.
+      </p>
+     </article>
+     <article>
+      <strong>
+       5 de enero &middot; D&iacute;a de Negros
+      </strong>
+      <p>
+       Jornada de juego colectivo y pintica, asociada con la igualdad y el encuentro.
+      </p>
+     </article>
+     <article>
+      <strong>
+       6 de enero &middot; D&iacute;a de Blancos
+      </strong>
+      <p>
+       Desfile Magno con carrozas, comparsas, disfraces y expresiones art&iacute;sticas.
+      </p>
+     </article>
+     <article>
+      <strong>
+       7 de enero &middot; Actividades complementarias
+      </strong>
+      <p>
+       Algunas ofertas tur&iacute;sticas contemplan actividades hasta esta fecha; revisa la programaci&oacute;n oficial para confirmar eventos y horarios.
+      </p>
+     </article>
+    </div>
+    <p class="nota-programacion">
+     <strong>
+      Nota:
+     </strong>
+     esta es una gu&iacute;a basada en las fechas tradicionales del Carnaval. Los recorridos, horarios y programaci&oacute;n oficial de 2027 pueden actualizarse; consulta
+     <a href="https://carnavaldepasto.org/" rel="noopener" target="_blank">
+      el sitio oficial del Carnaval de Pasto
+     </a>
+     .
+    </p>
+   </section>
+   <section class="contenido" id="fecha">
+    <h2>
+     Fecha y ubicaci&oacute;n
+    </h2>
+    <div class="tarjetas">
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Calendario del Carnaval de Negros y Blancos" src="images//Carnaval de blancos y negros/Calendario Oficial Carnaval 2027.png"/>
+      </div>
+      <h3>
+       Fecha
+      </h3>
+      <p>
+       La programaci&oacute;n tradicional comienza con actividades de precarnaval a finales de diciembre y contin&uacute;a en enero. Para 2027, las jornadas principales se esperan del 2 al 6 de enero; confirma las fechas y los horarios definitivos con la organizaci&oacute;n.
+      </p>
+      <p>
+       La programaci&oacute;n puede variar cada a&ntilde;o; conviene consultar los canales oficiales de la organizaci&oacute;n para confirmar horarios, recorridos y eventos de la edici&oacute;n correspondiente.
+      </p>
+      <p>
+       <strong>
+        2 de enero:
+       </strong>
+       actividades tradicionales y encuentros culturales.
+      </p>
+      <p>
+       <strong>
+        3 de enero:
+       </strong>
+       Carnavalito y actividades dedicadas a la ni&ntilde;ez.
+      </p>
+      <p>
+       <strong>
+        4 de enero:
+       </strong>
+       llegada de la Familia Casta&ntilde;eda.
+      </p>
+      <p>
+       <strong>
+        5 de enero:
+       </strong>
+       D&iacute;a de Negros.
+      </p>
+      <p>
+       <strong>
+        6 de enero:
+       </strong>
+       D&iacute;a de Blancos y desfile de carrozas.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Mapa de San Juan de Pasto, Nari&ntilde;o" src="images/Carnaval de blancos y negros/Carnaval de Negros y Blancos en Pasto (1).png"/>
+      </div>
+      <h3>
+       Ubicaci&oacute;n y actividades
+      </h3>
+      <p>
+       El Carnaval tiene como escenario principal a San Juan de Pasto, capital del departamento de Nari&ntilde;o.
+      </p>
+      <p>
+       Durante la fiesta se realizan desfiles, presentaciones musicales, muestras artesanales y actividades en diferentes calles, plazas y espacios culturales de la ciudad.
+      </p>
+      <p>
+       Los recorridos y puntos de encuentro se anuncian en la programaci&oacute;n oficial de cada edici&oacute;n, por lo que es recomendable verificarlos antes de asistir.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="historia">
+    <h2>
+     Historia
+    </h2>
+    <p>
+     El Carnaval de Negros y Blancos se ha formado a partir de distintas tradiciones y procesos culturales de la regi&oacute;n andina nari&ntilde;ense. A lo largo del tiempo, sus celebraciones incorporaron expresiones comunitarias, art&iacute;sticas y festivas que dieron forma a la identidad propia del Carnaval.
+    </p>
+    <p>
+     Hoy es una manifestaci&oacute;n colectiva en la que artesanos, artistas, m&uacute;sicos, colectivos y familias participan en la preparaci&oacute;n de las actividades.
+    </p>
+    <div class="historia">
+     <div class="historia-item">
+      <strong>
+       Tradiciones locales
+      </strong>
+      <p>
+       Las costumbres festivas de Pasto y su regi&oacute;n contribuyeron a formar el car&aacute;cter del Carnaval.
+      </p>
+     </div>
+     <div class="historia-item">
+      <strong>
+       5 de enero: D&iacute;a de Negros
+      </strong>
+      <p>
+       La jornada se caracteriza por el juego simb&oacute;lico con cosm&eacute;ticos y por la participaci&oacute;n colectiva.
+      </p>
+     </div>
+     <div class="historia-item">
+      <strong>
+       6 de enero: D&iacute;a de Blancos
+      </strong>
+      <p>
+       La ciudad celebra con talco, m&uacute;sica, comparsas y grandes desfiles art&iacute;sticos.
+      </p>
+     </div>
+     <div class="historia-item">
+      <strong>
+       2009
+      </strong>
+      <p>
+       El Carnaval fue inscrito por la UNESCO en la Lista Representativa del Patrimonio Cultural Inmaterial de la Humanidad.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="musica">
+    <h2>
+     M&uacute;sica
+    </h2>
+    <p>
+     La m&uacute;sica acompa&ntilde;a los recorridos y encuentros del Carnaval. Agrupaciones locales y artistas invitados contribuyen a crear un ambiente festivo en calles, plazas y escenarios de la ciudad.
+    </p>
+    <div class="tarjetas">
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="M&uacute;sicos en el Carnaval" src="images/Carnaval de blancos y negros/Músicos del Carnaval Andino.png"/>
+      </div>
+      <h3>
+       Bandas y agrupaciones
+      </h3>
+      <p>
+       La m&uacute;sica en vivo acompa&ntilde;a comparsas, encuentros y presentaciones durante la celebraci&oacute;n.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Danza tradicional" src="images/Carnaval de blancos y negros/Desfile del Carnaval de Negros y Blancos.png"/>
+      </div>
+      <h3>
+       Danza y tradici&oacute;n
+      </h3>
+      <p>
+       Las expresiones musicales y danc&iacute;sticas muestran la diversidad cultural de Nari&ntilde;o.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Artistas del Carnaval" src="images/Carnaval de blancos y negros/Concierto folclórico andino al aire libre (1).png"/>
+      </div>
+      <h3>
+       Presentaciones culturales
+      </h3>
+      <p>
+       Los espect&aacute;culos y encuentros art&iacute;sticos re&uacute;nen a la comunidad y a visitantes.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="danzas">
+    <h2>
+     Danzas y expresiones art&iacute;sticas
+    </h2>
+    <p>
+     Las comparsas y grupos art&iacute;sticos presentan coreograf&iacute;as, vestuarios y personajes inspirados en las tradiciones regionales y en la imaginaci&oacute;n de sus creadores.
+    </p>
+    <div class="tarjetas">
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Comparsas del Carnaval" src="images/Carnaval de blancos y negros/Músicos del Carnaval Andino.png"/>
+      </div>
+      <h3>
+       Comparsas
+      </h3>
+      <p>
+       Grupos que combinan baile, m&uacute;sica, vestuario y narraciones visuales.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Colectivo coreogr&aacute;fico" src="images/Carnaval de blancos y negros/Desfile vibrante de carnaval en la plaza.png"/>
+      </div>
+      <h3>
+       Colectivos coreogr&aacute;ficos
+      </h3>
+      <p>
+       Presentaciones grupales que integran movimiento, m&uacute;sica y creaci&oacute;n art&iacute;stica.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Carrozas del Carnaval" src="images/Carnaval de blancos y negros/Carnaval Andino de Colores y Música.png"/>
+      </div>
+      <h3>
+       Carrozas
+      </h3>
+      <p>
+       Obras de gran formato elaboradas por artistas y artesanos para los desfiles.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="personajes">
+    <h2>
+     Personajes y participantes
+    </h2>
+    <div class="tarjetas">
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Artesanos del Carnaval" src="images/Carnaval de blancos y negros/Artesano Pintando Máscara Colorida.png"/>
+      </div>
+      <h3>
+       Artesanos
+      </h3>
+      <p>
+       Crean carrozas, figuras, m&aacute;scaras y elementos visuales que dan identidad a la fiesta.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Representaci&oacute;n de la Familia Casta&ntilde;eda" src="images/Carnaval de blancos y negros/Desfile de la Familia Castañeda.png"/>
+      </div>
+      <h3>
+       Familia Casta&ntilde;eda
+      </h3>
+      <p>
+       Su llegada es una de las representaciones tradicionales del programa del 4 de enero.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Participantes del Carnaval" src="images/Carnaval de blancos y negros/Carnaval colorido y alegría callejera.png"/>
+      </div>
+      <h3>
+       Participantes
+      </h3>
+      <p>
+       La comunidad y los visitantes hacen parte de los juegos colectivos y de la celebraci&oacute;n.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="vestuario">
+    <h2>
+     Vestuario y artesan&iacute;a
+    </h2>
+    <p>
+     Los vestuarios, m&aacute;scaras, figuras y carrozas se elaboran con t&eacute;cnicas y materiales diversos. La preparaci&oacute;n art&iacute;stica es una parte importante del trabajo de los colectivos y talleres de la ciudad.
+    </p>
+    <div class="lista-vestuario">
+     <div class="elemento-vestuario">
+      <img alt="M&aacute;scaras" src="images/Carnaval de blancos y negros/Máscaras.jpg"/>
+      <p>
+       M&aacute;scaras
+      </p>
+     </div>
+     <div class="elemento-vestuario">
+      <img alt="Vestuario" src="images/Carnaval de blancos y negros/Festival folclórico entre flores y montañas.png"/>
+      <p>
+       Vestuario
+      </p>
+     </div>
+     <div class="elemento-vestuario">
+      <img alt="Figuras art&iacute;sticas" src="images//Carnaval de blancos y negros/Espectacular carroza del Carnaval de Negros y Blancos.png"/>
+      <p>
+       Figuras art&iacute;sticas
+      </p>
+     </div>
+     <div class="elemento-vestuario">
+      <img alt="Materiales artesanales" src="images/Carnaval de blancos y negros/Taller Artesanal del Carnaval de Negros y Blancos.png"/>
+      <p>
+       Materiales artesanales
+      </p>
+     </div>
+     <div class="elemento-vestuario">
+      <img alt="Carrozas artesanales" src="images/Carnaval de blancos y negros/Carroza del Carnaval de Negros y Blancos.png"/>
+      <p>
+       Carrozas
+      </p>
+     </div>
+     <div class="elemento-vestuario">
+      <img alt="Pintura art&iacute;stica" src="images/Carnaval de blancos y negros/Retrato vibrante del Carnaval de Negros y Blancos.png"/>
+      <p>
+       Pintura art&iacute;stica
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="desfiles">
+    <h2>
+     Desfiles y d&iacute;as principales
+    </h2>
+    <p>
+     La programaci&oacute;n incluye jornadas tradicionales, actividades infantiles, representaciones comunitarias y desfiles art&iacute;sticos. El calendario y los recorridos pueden cambiar seg&uacute;n la edici&oacute;n.
+    </p>
+    <div class="tarjetas">
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Carnavalito" src="images/Carnaval de blancos y negros/Carnavalito infantil de colores vibrantes.png"/>
+      </div>
+      <h3>
+       Carnavalito
+      </h3>
+      <p>
+       Espacio que destaca la participaci&oacute;n y creatividad de ni&ntilde;as y ni&ntilde;os.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="Llegada de la Familia Casta&ntilde;eda" src="images/Carnaval de blancos y negros/Desfile de la Familia Castañeda.png"/>
+      </div>
+      <h3>
+       Familia Casta&ntilde;eda
+      </h3>
+      <p>
+       Representaci&oacute;n tradicional que se celebra el 4 de enero.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="D&iacute;a de Negros" src="images/Carnaval de blancos y negros/Risas y Pintura en el Carnaval de Negros.png"/>
+      </div>
+      <h3>
+       D&iacute;a de Negros
+      </h3>
+      <p>
+       El 5 de enero se celebra con juegos colectivos y expresiones festivas.
+      </p>
+     </div>
+     <div class="tarjeta">
+      <div class="icono">
+       <img alt="D&iacute;a de Blancos" src="images/Carnaval de blancos y negros/Celebración del Día de Blancos.png"/>
+      </div>
+      <h3>
+       D&iacute;a de Blancos
+      </h3>
+      <p>
+       El 6 de enero re&uacute;ne desfiles, carrozas, m&uacute;sica y participaci&oacute;n ciudadana.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="contenido" id="importancia">
+    <h2>
+     Importancia cultural
+    </h2>
+    <p>
+     El Carnaval de Negros y Blancos es un espacio de encuentro, expresi&oacute;n art&iacute;stica y participaci&oacute;n comunitaria. Su valor se refleja en la transmisi&oacute;n de conocimientos, las pr&aacute;cticas artesanales y la colaboraci&oacute;n entre generaciones.
+    </p>
+    <div class="destacado">
+     <h3>
+      Patrimonio cultural inmaterial
+     </h3>
+     <p>
+      La inscripci&oacute;n de la UNESCO en 2009 reconoce la relevancia cultural de esta manifestaci&oacute;n y la importancia de preservar los saberes y pr&aacute;cticas que la mantienen viva.
+     </p>
+    </div>
+   </section>
+   <section class="contenido" id="referencias">
+    <div class="referencias">
+     <h2>
+      Referencias
+     </h2>
+     <ul>
+      <li>
+       <a href="https://ich.unesco.org/" rel="noopener" target="_blank">
+        UNESCO &mdash; Patrimonio Cultural Inmaterial.
+       </a>
+      </li>
+      <li>
+       <a href="https://www.carnavaldepasto.org/" rel="noopener" target="_blank">
+        Carnaval de Negros y Blancos &mdash; programaci&oacute;n y noticias oficiales.
+       </a>
+      </li>
+      <li>
+       <a href="https://www.carnavaldepasto.org/participa/" rel="noopener" target="_blank">
+        Convocatorias y procesos del Carnaval 2027.
+       </a>
+      </li>
+     </ul>
+     <p>
+      Consulta las fuentes oficiales para confirmar las fechas, actividades y recorridos de cada edici&oacute;n.
+     </p>
+    </div>
+   </section>
+     </main>
+  <footer>
+   <p>
+    &copy; 2026 - Colombia Est&aacute; de Fiesta
+   </p>
+   <p>
+    Cultura, tradici&oacute;n y patrimonio de Colombia.
+   </p>
+  </footer>
+  <script src="JavaScript/idioma Carnaval de Negros y Blancos.js"></script>
+ </body>
+</html>

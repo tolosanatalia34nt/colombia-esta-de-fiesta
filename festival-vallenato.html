@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce la historia, los concursos, los instrumentos y las tradiciones del Festival de la Leyenda Vallenata en Valledupar.">
+    <title>Festival de la Leyenda Vallenata | Colombia Está de Fiesta</title>
+    <style>
+        /* =========================================
+           CONFIGURACIÓN GENERAL
+        ========================================= */
+
+        :root {
+            --verde: #087E8B;
+            --fucsia: #D62828;
+            --amarillo: #FFC857;
+            --naranja: #F77F00;
+            --fondo: #FFF9F0;
+            --texto: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* =========================================
+           MENÚ PRINCIPAL
+        ========================================= */
+
+        .barra-navegacion {
+            width: 100%;
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 7%;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--amarillo);
+        }
+
+        .logo img {
+            width: 170px;
+            height: auto;
+            display: block;
+        }
+
+        .logo-texto {
+            color: var(--verde);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .menu a:hover,
+        .menu a.activo {
+            color: var(--fucsia);
+        }
+
+        .menu a.activo::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            border-radius: 3px;
+            background-color: var(--fucsia);
+        }
+
+        /* =========================================
+           ENCABEZADO / HERO
+        ========================================= */
+
+        .hero {
+            background:
+                radial-gradient(circle at 12% 20%, rgba(255, 214, 0, 0.95) 0 5%, transparent 5.5%),
+                radial-gradient(circle at 88% 78%, rgba(255, 255, 255, 0.28) 0 11%, transparent 11.5%),
+                linear-gradient(125deg, #D62828 0%, #F77F00 38%, #FFC857 70%, #087E8B 100%);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "♫";
+            position: absolute;
+            color: rgba(255, 255, 255, 0.22);
+            font-size: 150px;
+            line-height: 1;
+        }
+
+        .hero::before {
+            left: 4%;
+            bottom: -25px;
+            transform: rotate(-18deg);
+        }
+
+        .hero::after {
+            right: 5%;
+            top: 5px;
+            transform: rotate(18deg);
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1.1;
+            margin-bottom: 18px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 760px;
+            margin: auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .etiqueta-hero {
+            display: inline-block;
+            padding: 7px 16px;
+            margin-bottom: 20px;
+            background: var(--amarillo);
+            color: #263238;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================================
+           CONTENEDOR Y SECCIONES
+        ========================================= */
+
+        .contenedor {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        section.contenido {
+            padding: 60px 0;
+            border-bottom: 1px solid #F2DFD1;
+        }
+
+        section.contenido h2 {
+            color: var(--fucsia);
+            font-size: clamp(28px, 3vw, 36px);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        section.contenido h3 {
+            color: var(--verde);
+            font-size: 23px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            max-width: 800px;
+            color: #555555;
+        }
+
+        /* =========================================
+           BLOQUE DESTACADO
+        ========================================= */
+
+        .destacado {
+            background: linear-gradient(135deg, #FFF0C2, #FFE1D6 65%, #D7F4F0);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 1px solid #FFD1E7;
+        }
+
+        .destacado h3 {
+            margin-top: 0 !important;
+            color: #D90068 !important;
+        }
+
+        .reconocimiento {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .imagen-reconocimiento {
+            width: 40%;
+            flex-shrink: 0;
+        }
+
+        .imagen-reconocimiento img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .texto-reconocimiento {
+            width: 60%;
+            text-align: left;
+        }
+
+        .texto-reconocimiento h3 {
+            margin-top: 0;
+            color: var(--fucsia);
+            font-size: 28px;
+        }
+
+        .texto-reconocimiento p {
+            text-align: left;
+        }
+
+        /* =========================================
+           TARJETAS
+        ========================================= */
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            align-items: start;
+        }
+
+        .tarjeta {
+            background-color: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #F1D9C6;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 0;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(214, 40, 40, 0.15);
+        }
+
+        .tarjeta .icono {
+            width: 100%;
+            height: 220px;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFD8C2, #FFF0A8, #C9F1E9);
+        }
+
+        .tarjeta .icono img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .tarjeta h3 {
+            margin: 18px 20px 10px;
+            color: var(--fucsia);
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .tarjeta p {
+            margin: 0 20px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* =========================================
+           HISTORIA
+        ========================================= */
+
+        .historia {
+            border-left: 5px solid var(--fucsia);
+            padding-left: 25px;
+            margin-top: 30px;
+        }
+
+        .historia-item {
+            margin-bottom: 25px;
+            padding: 5px 0 5px 15px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .historia-item strong {
+            color: var(--fucsia);
+            font-size: 21px;
+        }
+
+        /* =========================================
+           ELEMENTOS Y TRADICIONES
+        ========================================= */
+
+        .lista-vestuario {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .elemento-vestuario {
+            background-color: #FFFFFF;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #F1D9C6;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        .elemento-vestuario img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .elemento-vestuario p {
+            text-align: center;
+            margin: 0;
+            font-weight: bold;
+            color: var(--verde);
+        }
+
+        /* =========================================
+           REFERENCIAS
+        ========================================= */
+
+        .referencias {
+            background: linear-gradient(135deg, #5B1720, #202020);
+            color: #FFFFFF;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+        }
+
+        .referencias h2 {
+            color: var(--amarillo) !important;
+        }
+
+        .referencias a {
+            color: #FFE66D;
+            word-break: break-word;
+        }
+
+        .referencias li {
+            margin: 0 0 18px 22px;
+        }
+
+        /* =========================================
+           BOTÓN VOLVER
+        ========================================= */
+
+        .volver {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .boton-volver {
+            display: inline-block;
+            background: linear-gradient(120deg, var(--fucsia), #FF6D00);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 18px rgba(245, 0, 118, 0.2);
+        }
+
+        .boton-volver:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(245, 0, 118, 0.28);
+        }
+
+        /* =========================================
+           PIE DE PÁGINA
+        ========================================= */
+
+        footer {
+            background-color: #5B1720;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            text-align: center;
+            margin: 5px 0;
+        }
+
+        /* =========================================
+           DISEÑO RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .tarjetas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .lista-vestuario {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .barra-navegacion {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .menu {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .reconocimiento {
+                flex-direction: column;
+            }
+
+            .imagen-reconocimiento,
+            .texto-reconocimiento {
+                width: 100%;
+            }
+
+            .imagen-reconocimiento img {
+                height: auto;
+                max-height: 320px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tarjetas,
+            .lista-vestuario {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 20px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .destacado,
+            .referencias {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- MENÚ PRINCIPAL -->
+    <header class="barra-navegacion">
+<div class="logo">
+
+            <!-- EL LOGO REGRESA AL INICIO -->
+
+            <a href="index.html">
+
+                <img
+                    src="images/logo.png"
+                    alt="Colombia Está de Fiesta">
+
+            </a>
+
+        </div>
+
+        <div class="logo">
+            <a class="logo-texto" href="index.html"></a>
+        </div>
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="festival-vallenato.html">Festividades</a>
+            <a href="#historia" class="activo">Festival Vallenato</a>
+            <a href="colombia.html">Colombia</a>
+            
+            <div class="selector-idioma">
+      <select id="selector-idioma" aria-label="Seleccionar idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+        </nav>
+    </header>
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <section class="hero">
+        <span class="etiqueta-hero">VALLEDUPAR · CESAR</span>
+        <h1>Festival de la Leyenda Vallenata</h1>
+        <p>Acordeón, caja y guacharaca: el corazón del vallenato celebra sus leyendas, sus canciones y la identidad del Caribe colombiano.</p>
+    </section>
+
+    <main class="contenedor">
+        <section class="contenido" id="que-es">
+            <h2>¿Qué es el Festival de la Leyenda Vallenata?</h2>
+            <p>El Festival de la Leyenda Vallenata es una celebración cultural y musical que se realiza en Valledupar, Cesar. Su propósito es preservar, promover y transmitir la música vallenata tradicional, así como las leyendas, las costumbres, la poesía popular y la tradición oral de la región.</p>
+            <p>En sus escenarios se encuentran acordeoneros, compositores, cantantes, verseadores, bailarines y público de distintas generaciones. La fiesta celebra los cuatro aires tradicionales del vallenato: paseo, merengue, son y puya.</p>
+            <div class="destacado">
+                <div class="reconocimiento">
+                    <div class="imagen-reconocimiento">
+                        <img src="images/festival-vallenato/Música vallenata bajo el sol.png" alt="Acordeonero durante el Festival de la Leyenda Vallenata" onerror="this.style.display='none'">
+                    </div>
+                    <div class="texto-reconocimiento">
+                        <h3>El acordeón y la tradición vallenata</h3>
+                        <p>El acordeón es uno de los símbolos más reconocidos del vallenato. En los concursos, los participantes demuestran su técnica, creatividad y conocimiento de los ritmos tradicionales, acompañados por la caja y la guacharaca.</p>
+                        <p>El festival también honra a los juglares y compositores que han transmitido historias de amor, vida cotidiana, memoria y leyendas mediante canciones que forman parte de la cultura del Caribe colombiano.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contenido" id="fecha">
+            <h2>Fecha y ubicación</h2>
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Acordeón y tradición vallenata.png" alt="Calendario del Festival Vallenato" onerror="this.style.display='none'"></div>
+                    <h3>Fecha</h3>
+                    <p>Tradicionalmente se celebra a finales de abril y comienzos de mayo. Las fechas exactas, los homenajes y la programación cambian en cada edición y deben confirmarse en los canales oficiales.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Estatua vallenata frente a iglesia colonial.png" alt="Valledupar, capital del Cesar" onerror="this.style.display='none'"></div>
+                    <h3>Ubicación</h3>
+                    <p>El festival tiene como sede principal a Valledupar, capital del departamento del Cesar, conocida por su estrecha relación con la música vallenata y las tradiciones del Caribe colombiano.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Música tradicional bajo la enramada.png" alt="Acordeón, caja y guacharaca" onerror="this.style.display='none'"></div>
+                    <h3>Protagonistas</h3>
+                    <p>Acordeoneros, acordeoneras, cajeros, guacharaqueros, compositores, verseadores, grupos de piloneras, familias y amantes del folclor se reúnen para celebrar la tradición.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="contenido" id="historia">
+            <h2>Historia del Festival</h2>
+            <p>El Festival de la Leyenda Vallenata nació para mantener viva la riqueza musical y oral de la región. Con el paso de los años, se convirtió en un encuentro cultural de gran relevancia para Valledupar y para la música tradicional colombiana.</p>
+            <div class="historia">
+                <div class="historia-item">
+                    <strong>1968 · Nace el Festival</strong>
+                    <p>Se realizó la primera edición, impulsada por Consuelo Araújo Noguera, Rafael Escalona y Alfonso López Michelsen, entre otras personas comprometidas con la preservación del folclor vallenato.</p>
+                </div>
+                <div class="historia-item">
+                    <strong>La música como memoria</strong>
+                    <p>Los cantos vallenatos transmiten relatos, vivencias, leyendas y noticias de la vida cotidiana. La tradición oral es una parte esencial de su historia.</p>
+                </div>
+                <div class="historia-item">
+                    <strong>1986 · Fundación organizadora</strong>
+                    <p>Se creó la Fundación Festival de la Leyenda Vallenata para fortalecer la organización del evento y contribuir a la defensa y promoción de la música tradicional.</p>
+                </div>
+                <div class="historia-item">
+                    <strong>Un festival en evolución</strong>
+                    <p>El evento amplió su proyección y consolidó concursos, desfiles y actividades culturales que convocan a participantes y visitantes de distintas regiones.</p>
+                </div>
+                <div class="historia-item">
+                    <strong>Tradición que continúa</strong>
+                    <p>Hoy el festival sigue siendo un escenario para reconocer a los intérpretes, compositores y comunidades que mantienen vivo el vallenato.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contenido" id="actividades">
+            <h2>Concursos y actividades destacadas</h2>
+            <p class="subtitulo">La programación puede variar por edición. Estas son algunas de las competencias y manifestaciones tradicionales del festival.</p>
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Joven acordeonista en concierto vibrante.png" alt="Concurso de acordeoneros" onerror="this.style.display='none'"></div>
+                    <h3>Concurso de Acordeón</h3>
+                    <p>Intérpretes de diferentes edades y niveles compiten interpretando los aires tradicionales: paseo, merengue, son y puya.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Cantante de sombrero y guitarra en vivo.png" alt="Compositor vallenato" onerror="this.style.display='none'"></div>
+                    <h3>Canción Vallenata Inédita</h3>
+                    <p>Compositores presentan obras originales que buscan mantener viva la capacidad narrativa y poética de la canción vallenata.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Duelo musical con sombreros vueltiaos.png" alt="Participantes en una piquería vallenata" onerror="this.style.display='none'"></div>
+                    <h3>Piquería</h3>
+                    <p>Duelo de versos improvisados en el que los participantes se enfrentan con ingenio, humor, agilidad verbal y creatividad.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images//festival-vallenato/Danza folclórica en desfile colorido.png" alt="Desfile de piloneras" onerror="this.style.display='none'"></div>
+                    <h3>Desfile de Piloneras</h3>
+                    <p>Grupos de bailarines recorren las calles al ritmo del pilón, con coreografías y vestuarios que celebran las tradiciones de la región.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Concierto nocturno de vallenato tradicional.png" alt="Parranda de música vallenata" onerror="this.style.display='none'"></div>
+                    <h3>Parrandas y conciertos</h3>
+                    <p>Encuentros musicales donde intérpretes y público comparten canciones, historias y el ambiente festivo del vallenato.</p>
+                </article>
+                <article class="tarjeta">
+                    <div class="icono"><img src="images/festival-vallenato/Cuentos y música bajo el sol.png" alt="Expresiones culturales del festival" onerror="this.style.display='none'"></div>
+                    <h3>Cultura y tradición oral</h3>
+                    <p>Relatos, leyendas, poesía popular y actividades culturales conectan la música con la memoria colectiva del territorio.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="contenido" id="tradiciones">
+            <h2>Instrumentos y aires del vallenato</h2>
+            <p>El conjunto típico vallenato reúne instrumentos que se complementan para crear su sonido característico. Sus cuatro aires tradicionales tienen ritmos y formas de interpretación propias.</p>
+            <div class="lista-vestuario">
+                <div class="elemento-vestuario"><img src="images/festival-vallenato/Acordeón rojo sobre asiento rústico.png" alt="Acordeón vallenato" onerror="this.style.display='none'"><p>Acordeón</p></div>
+                <div class="elemento-vestuario"><img src="images/festival-vallenato/Caja vallenata y sombrero vueltiao.png" alt="Caja vallenata" onerror="this.style.display='none'"><p>Caja</p></div>
+                <div class="elemento-vestuario"><img src="images/festival-vallenato/Guacharaca y sombrero vueltiao.png" alt="Guacharaca vallenata" onerror="this.style.display='none'"><p>Guacharaca</p></div>
+                <div class="elemento-vestuario"><img src="images/festival-vallenato/Serenata festiva entre acordeón y tambores.png" alt="Músicos interpretando paseo vallenato" onerror="this.style.display='none'"><p>Paseo</p></div>
+                <div class="elemento-vestuario"><img src="images/festival-vallenato/Baile Vallenato Bajo las Buganvilias.png" alt="Músicos interpretando merengue vallenato" onerror="this.style.display='none'"><p>Merengue</p></div>
+                <div class="elemento-vestuario"><img src="images/festival-vallenato/Joven acordeonista en fiesta folclórica.png" alt="Presentación musical vallenata" onerror="this.style.display='none'"><p>Son y puya</p></div>
+            </div>
+        </section>
+
+        <section class="contenido" id="importancia">
+            <h2>Importancia cultural</h2>
+            <p>El Festival de la Leyenda Vallenata ayuda a transmitir la música tradicional y sus relatos entre generaciones. También ofrece un espacio para reconocer a intérpretes, compositores, verseadores, bailarines y comunidades que conservan el patrimonio cultural del Cesar y del Caribe colombiano.</p>
+            <div class="destacado">
+                <h3>Un folclor que cuenta historias</h3>
+                <p>En el vallenato, la música se une a la palabra para narrar vivencias, leyendas, sentimientos y acontecimientos. El festival celebra esa capacidad de contar historias y de mantener una tradición viva a través del acordeón, la caja, la guacharaca y la voz de sus intérpretes.</p>
+            </div>
+        </section>
+
+        <section class="contenido" id="referencias">
+            <div class="referencias">
+                <h2>Referencias y fuentes de consulta</h2>
+                <ul>
+                    <li><a href="https://festivalvallenato.com/que-es/" target="_blank" rel="noopener noreferrer">Fundación Festival de la Leyenda Vallenata — ¿Qué es? Orígenes, evolución e importancia.</a></li>
+                    <li><a href="https://festivalvallenato.com/concursos/" target="_blank" rel="noopener noreferrer">Fundación Festival de la Leyenda Vallenata — Concursos y aires tradicionales.</a></li>
+                    <li><a href="https://festivalvallenato.com/origen-fundacion/" target="_blank" rel="noopener noreferrer">Fundación Festival de la Leyenda Vallenata — Origen de la Fundación.</a></li>
+                    <li><a href="https://normograma.mincultura.gov.co/compilacion/docs/su-244_2021.htm" target="_blank" rel="noopener noreferrer">Ministerio de las Culturas, las Artes y los Saberes — Referencia jurídica sobre la música vallenata tradicional y su patrimonio cultural.</a></li>
+                </ul>
+                <p>Consulta las publicaciones oficiales para confirmar fechas, homenajes, escenarios y programación de cada edición.</p>
+            </div>
+        </section>
+
+       
+    </main>
+
+    <footer>
+        <p>© 2026 - Colombia Está de Fiesta</p>
+        <p>Vallenato, leyendas y tradición del Caribe colombiano.</p>
+    </footer>
+
+    <script src="JavaScript/idioma Festival de la Leyenda Vallenata.js"></script>
+
+</body>
+</html>

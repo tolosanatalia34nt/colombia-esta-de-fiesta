@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="stylesheet" href="css/estilos.css">
+<title>Colombia Está de Fiesta</title>
+
+
+    <!-- ==================================================
+         ESTILOS EXCLUSIVOS PARA ESTA PÁGINA
+    ================================================== -->
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         ENCABEZADO
+    ================================================== -->
+
+    <header id="inicio" class="encabezado">
+        <div class="logo">
+            <img src="images/logo.png" alt="Colombia Está de Fiesta">
+        </div>
+
+        <nav class="menu" aria-label="Navegación principal">
+            <a href="#inicio" class="activo">Inicio</a>
+            <div class="menu-desplegable" id="menuExplorar">
+                <button type="button" class="menu-desplegable-boton" aria-haspopup="true" aria-expanded="false" aria-controls="opcionesExplorar">
+                    Explorar <span aria-hidden="true">⌄</span>
+                </button>
+                <div class="menu-desplegable-opciones" id="opcionesExplorar">
+                    <a href="#festividades">Festividades destacadas</a>
+                    <a href="#calendario">Calendario de eventos</a>
+                    <a href="#colombia">Mapa cultural</a>
+                </div>
+            </div>
+            <a href="colombia.html">Colombia</a>
+            <div class="selector-idioma">
+                <select id="selector-idioma" aria-label="Seleccionar idioma">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+
+
+    <!-- ==================================================
+         CONTENIDO PRINCIPAL
+    ================================================== -->
+
+    <main>
+
+
+        <!-- ==================================================
+             BANNER
+        ================================================== -->
+
+    <!-- MENSAJE PERSONALIZADO SEGUN LA HORA DEL DIA -->
+    <section class="saludo-horario" id="saludoHorario" aria-live="polite">
+        <p id="mensajeHorario">¡Bienvenido a Colombia Está de Fiesta!</p>
+    </section>
+
+    <section class="hero" id="slider">
+
+        <img
+        id="imagenSlider"
+        src="images/imagenes carrusel principal/hero.jpg.jpg"
+        alt="Paisajes y cultura de Colombia">
+
+        <button type="button" class="slider-anterior" aria-label="Imagen anterior">
+            &#10094;
+        </button>
+
+        <button type="button" class="slider-siguiente" aria-label="Imagen siguiente">
+            &#10095;
+        </button>
+       
+
+    </section>
+
+
+
+
+        <!-- ==================================================
+             FESTIVIDADES DESTACADAS
+        ================================================== -->
+
+        <section
+            class="festividades"
+            id="festividades"
+        >
+
+            <h2
+                class="estilo-extraido-4"
+            >
+                Festividades destacadas
+            </h2>
+
+
+            <!-- FILTROS -->
+
+            <div
+                class="filtros estilo-extraido-1"
+            >
+
+                <button
+                    type="button"
+                    class="filtro activo"
+                    data-filtro="todas"
+                    class="estilo-extraido-5"
+                >
+                    Todas
+                </button>
+
+
+                <button
+                    type="button"
+                    class="filtro"
+                    data-filtro="caribe"
+                    class="estilo-extraido-6"
+                >
+                    Caribe
+                </button>
+
+
+                <button
+                    type="button"
+                    class="filtro"
+                    data-filtro="andina"
+                    class="estilo-extraido-7"
+                >
+                    Andina
+                </button>
+
+
+                <button
+                    type="button"
+                    class="filtro"
+                    data-filtro="valle"
+                    class="estilo-extraido-8"
+                >
+                    Pacífica / Valle del Cauca
+                </button>
+
+            </div>
+
+
+
+            <!-- TARJETAS -->
+
+            <div class="tarjetas-inicio">
+
+
+                <!-- BARRANQUILLA -->
+
+                <article
+                    class="tarjeta-inicio"
+                    data-region="caribe"
+                >
+
+                    <img
+                        class="imagen-tarjeta"
+                        src="images/OIP.webp"
+                        alt="Carnaval de Barranquilla"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <h3>
+                            Carnaval de Barranquilla
+                        </h3>
+
+                        <p class="dato-tarjeta">
+                            📍 Barranquilla, Atlántico
+                        </p>
+
+                        <p class="dato-tarjeta">
+                            📅 Febrero
+                        </p>
+
+                        <p class="descripcion-tarjeta">
+                            Una de las celebraciones culturales más importantes de Colombia.
+                        </p>
+
+                        <a
+                            href="carnaval-barranquilla.html"
+                            class="boton-festividad"
+                            >
+                              Ver más
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- NEGROS Y BLANCOS -->
+
+                <article
+                    class="tarjeta-inicio"
+                    data-region="andina"
+                >
+
+                    <img
+                        class="imagen-tarjeta"
+                        src="images/image-12662626_46879387_20250102191832.webp"
+                        alt="Carnaval de Negros y Blancos"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <h3>
+                            Carnaval de Negros y Blancos
+                        </h3>
+
+                        <p class="dato-tarjeta">
+                            📍 Pasto, Nariño
+                        </p>
+
+                        <p class="dato-tarjeta">
+                            📅 Enero
+                        </p>
+
+                        <p class="descripcion-tarjeta">
+                            Una celebración de la diversidad cultural de la región andina.
+                        </p>
+
+                        <a
+                            href="carnaval-negros-blancos.html"
+                            class="boton-festividad"
+                        >
+                            Ver más
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- FERIA DE LAS FLORES -->
+
+                <article
+                    class="tarjeta-inicio"
+                    data-region="andina"
+                >
+
+                    <img
+                        class="imagen-tarjeta"
+                        src="images/feria-de-las-flores-medellin-1.jpg"
+                        alt="Feria de las Flores de Medellín"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <h3>
+                            Feria de las Flores
+                        </h3>
+
+                        <p class="dato-tarjeta">
+                            📍 Medellín, Antioquia
+                        </p>
+
+                        <p class="dato-tarjeta">
+                            📅 Julio - Agosto
+                        </p>
+
+                        <p class="descripcion-tarjeta">
+                            Una celebración que destaca la cultura silletera.
+                        </p>
+
+                        <a
+                            href="feria-flores.html"
+                            class="boton-festividad"
+                        >
+                            Ver más
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- FERIA DE CALI -->
+
+                <article
+                    class="tarjeta-inicio"
+                    data-region="valle"
+                >
+
+                    <img
+                        class="imagen-tarjeta"
+                        src="images/feria de cali.webp"
+                        alt="Feria de Cali"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <h3>
+                            Feria de Cali
+                        </h3>
+
+                        <p class="dato-tarjeta">
+                            📍 Cali, Valle del Cauca
+                        </p>
+
+                        <p class="dato-tarjeta">
+                            📅 Diciembre
+                        </p>
+
+                        <p class="descripcion-tarjeta">
+                            Una celebración relacionada con la salsa, el baile y la música.
+                        </p>
+
+                        <a
+                            href="feria-cali.html"
+                            class="boton-festividad"
+                        >
+                            Ver más
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- FESTIVAL DE LA LEYENDA VALLENATA -->
+
+                <article
+                    class="tarjeta-inicio"
+                    data-region="caribe"
+                >
+
+                    <img
+                        class="imagen-tarjeta"
+                        src="images/23042025-Festival-vallenato-1152x648.jpg"
+                        alt="Festival de la Leyenda Vallenata"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <h3>
+                            Festival de la Leyenda Vallenata
+                        </h3>
+
+                        <p class="dato-tarjeta">
+                            📍 Valledupar, Cesar
+                        </p>
+
+                        <p class="dato-tarjeta">
+                            📅 Abril
+                        </p>
+
+                        <p class="descripcion-tarjeta">
+                            Festival dedicado a la música y cultura vallenata.
+                        </p>
+
+                        <a
+                            href="festival-vallenato.html"
+                            class="boton-festividad"
+                        >
+                            Ver más
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             MAPA + DIVERSIDAD CULTURAL
+        ================================================== -->
+
+        <section
+            id="colombia"
+            class="estilo-extraido-9"
+        >
+
+            <div class="bloques-colombia">
+
+
+                <!-- MAPA -->
+
+                <div class="bloque-mapa-inicio">
+
+                    <img
+                        src="images/mapa de colombia.jpg"
+                        alt="Mapa de Colombia con las principales festividades culturales"
+                    >
+
+                </div>
+
+
+
+                <!-- DIVERSIDAD -->
+
+                <div class="bloque-diversidad-inicio">
+
+                    <img
+                        src="images/corazon.jpg"
+                        alt="La diversidad cultural de Colombia se vive en sus festividades"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CALENDARIO
+        ================================================== -->
+
+        <section
+            id="calendario"
+            class="seccion-calendario estilo-extraido-2"
+        >
+
+            <h2
+                class="estilo-extraido-10"
+            >
+                Calendario de festividades
+            </h2>
+
+
+            <div class="calendario-contenedor">
+
+
+                <!-- CABECERA -->
+
+                <div class="calendario-cabecera">
+
+                    <button
+                        type="button"
+                        class="calendario-navegacion"
+                        onclick="mesAnterior()"
+                    >
+                        ‹
+                    </button>
+
+
+                    <div class="selectores-calendario">
+
+                        <select
+                            id="selectorMes"
+                            class="selector-calendario"
+                            onchange="actualizarCalendario()"
+                        >
+                        </select>
+
+
+                        <select
+                            id="selectorAnio"
+                            class="selector-calendario"
+                            onchange="actualizarCalendario()"
+                        >
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="calendario-navegacion"
+                        onclick="mesSiguiente()"
+                    >
+                        ›
+                    </button>
+
+                </div>
+
+
+
+                <!-- DÍAS DE LA SEMANA -->
+
+                <div class="dias-semana">
+
+                    <span>Dom</span>
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+
+                </div>
+
+
+
+                <!-- DÍAS -->
+
+                <div
+                    id="diasCalendario"
+                    class="dias-calendario"
+                >
+                </div>
+
+                <!-- FESTIVIDADES DEL MES -->
+                <div id="festividadesCalendario" class="festividades-calendario" aria-live="polite">
+                    <h3>Festividades del mes</h3>
+                    <p>Selecciona un mes para consultar sus celebraciones.</p>
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             COMENTARIOS
+        ================================================== -->
+
+        <section
+            class="seccion-comentarios estilo-extraido-3"
+        >
+
+            <h2
+                class="estilo-extraido-11"
+            >
+                Comentarios
+            </h2>
+
+
+            <div class="contenedor-comentarios">
+
+
+                <!-- COMENTARIO 1 -->
+
+                <article class="tarjeta-comentario">
+
+                    <p class="texto-comentario">
+                        Que maravilloso
+                    </p>
+
+                    <div class="usuario-comentario">
+
+                        <div class="foto-comentario"></div>
+
+                        <div>
+
+                            <strong class="nombre-comentario">
+                                Nombre
+                            </strong>
+
+                            <span class="descripcion-comentario">
+                                Descripción
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- COMENTARIO 2 -->
+
+                <article class="tarjeta-comentario">
+
+                    <p class="texto-comentario">
+                        Que interesante
+                    </p>
+
+                    <div class="usuario-comentario">
+
+                        <div class="foto-comentario"></div>
+
+                        <div>
+
+                            <strong class="nombre-comentario">
+                                Nombre
+                            </strong>
+
+                            <span class="descripcion-comentario">
+                                Descripción
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- COMENTARIO 3 -->
+
+                <article class="tarjeta-comentario">
+
+                    <p class="texto-comentario">
+                        "Una reseña brillante"
+                    </p>
+
+                    <div class="usuario-comentario">
+
+                        <div class="foto-comentario"></div>
+
+                        <div>
+
+                            <strong class="nombre-comentario">
+                                Nombre
+                            </strong>
+
+                            <span class="descripcion-comentario">
+                                Descripción
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==================================================
+         PIE DE PÁGINA
+    ================================================== -->
+
+    <footer class="footer">
+
+        <div>
+
+            <h3>
+                Colombia Está de Fiesta
+            </h3>
+
+            <p>
+                Un país, muchas formas de celebrar.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                © 2026 Colombia Está de Fiesta
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+
+        /* ==================================================
+           FILTROS DE FESTIVIDADES
+        ================================================== */
+
+        const botonesFiltro =
+            document.querySelectorAll(".filtro");
+
+        const tarjetas =
+            document.querySelectorAll(".tarjeta-inicio");
+
+
+        botonesFiltro.forEach(function(boton) {
+
+            boton.addEventListener("click", function() {
+
+
+                /* Quitar estado activo */
+
+                botonesFiltro.forEach(function(otroBoton) {
+                    otroBoton.classList.remove("activo");
+                });
+
+                /* Activar botón seleccionado */
+                this.classList.add("activo");
+
+
+                /* Obtener filtro */
+
+                const filtro =
+                    this.getAttribute("data-filtro");
+
+
+                /* Mostrar tarjetas */
+
+                tarjetas.forEach(function(tarjeta) {
+
+                    const region =
+                        tarjeta.getAttribute("data-region");
+
+
+                    if (
+                        filtro === "todas" ||
+                        region === filtro
+                    ) {
+
+                        tarjeta.style.display =
+                            "block";
+
+                    } else {
+
+                        tarjeta.style.display =
+                            "none";
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+
+        /* ==================================================
+           CALENDARIO
+        ================================================== */
+
+        const meses = [
+
+            "Enero",
+            "Febrero",
+            "Marzo",
+            "Abril",
+            "Mayo",
+            "Junio",
+            "Julio",
+            "Agosto",
+            "Septiembre",
+            "Octubre",
+            "Noviembre",
+            "Diciembre"
+
+        ];
+
+
+        let fechaActual =
+            new Date();
+
+
+        let mesActual =
+            fechaActual.getMonth();
+
+
+        let anioActual =
+            fechaActual.getFullYear();
+
+
+        const selectorMes =
+            document.getElementById("selectorMes");
+
+
+        const selectorAnio =
+            document.getElementById("selectorAnio");
+
+
+        const diasCalendario =
+            document.getElementById("diasCalendario");
+
+
+
+        /* CREAR MESES */
+
+        meses.forEach(function(mes, indice) {
+
+            const opcion =
+                document.createElement("option");
+
+            opcion.value =
+                indice;
+
+            opcion.textContent =
+                mes;
+
+            selectorMes.appendChild(opcion);
+
+        });
+
+
+
+        /* CREAR AÑOS */
+
+        for (
+            let anio = 2025;
+            anio <= 2030;
+            anio++
+        ) {
+
+            const opcion =
+                document.createElement("option");
+
+            opcion.value =
+                anio;
+
+            opcion.textContent =
+                anio;
+
+            selectorAnio.appendChild(opcion);
+
+        }
+
+
+
+        /* ========================================
+           DATOS DE LAS FESTIVIDADES
+        ======================================== */
+        const festividadesPorMes = {
+            0: [{ nombre: "Carnaval de Negros y Blancos", ciudad: "Pasto, Nariño", fecha: "Del 2 al 6 de enero (fechas tradicionales; confirmar agenda 2027)", enlace: "carnaval-negros-blancos.html" }],
+            1: [{ nombre: "Carnaval de Barranquilla", ciudad: "Barranquilla, Atlántico", fecha: "Febrero o marzo, según el año", enlace: "carnaval-barranquilla.html" }],
+            3: [{ nombre: "Festival de la Leyenda Vallenata", ciudad: "Valledupar, Cesar", fecha: "Generalmente en abril; las fechas varían cada año", enlace: "festival-vallenato.html" }],
+            7: [{ nombre: "Feria de las Flores", ciudad: "Medellín, Antioquia", fecha: "Generalmente en agosto", enlace: "feria-flores.html" }],
+            11: [{ nombre: "Feria de Cali", ciudad: "Cali, Valle del Cauca", fecha: "Tradicionalmente del 25 al 30 de diciembre", enlace: "feria-cali.html" }]
+        };
+
+        function mostrarFestividades(mes) {
+            const contenedor = document.getElementById("festividadesCalendario");
+            if (!contenedor) return;
+            contenedor.innerHTML = "";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = "Festividades de " + meses[mes];
+            contenedor.appendChild(titulo);
+
+            const festividades = festividadesPorMes[mes] || [];
+            if (festividades.length === 0) {
+                const mensaje = document.createElement("p");
+                mensaje.className = "evento-vacio";
+                mensaje.textContent = "No hay festividades destacadas registradas para este mes.";
+                contenedor.appendChild(mensaje);
+                return;
+            }
+
+            festividades.forEach(function (festividad) {
+                const tarjeta = document.createElement("article");
+                tarjeta.className = "evento-calendario";
+                const nombre = document.createElement("h4");
+                nombre.textContent = festividad.nombre;
+                const ciudad = document.createElement("p");
+                ciudad.textContent = "📍 " + festividad.ciudad;
+                const fecha = document.createElement("p");
+                fecha.textContent = "📅 " + festividad.fecha;
+                const enlace = document.createElement("a");
+                enlace.href = festividad.enlace;
+                enlace.textContent = "Conocer más →";
+                tarjeta.appendChild(nombre);
+                tarjeta.appendChild(ciudad);
+                tarjeta.appendChild(fecha);
+                tarjeta.appendChild(enlace);
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+
+        /* ACTUALIZAR CALENDARIO */
+
+        function actualizarCalendario() {
+
+
+            mesActual =
+                parseInt(
+                    selectorMes.value
+                );
+
+
+            anioActual =
+                parseInt(
+                    selectorAnio.value
+                );
+
+
+            diasCalendario.innerHTML =
+                "";
+
+
+            const primerDia =
+                new Date(
+                    anioActual,
+                    mesActual,
+                    1
+                ).getDay();
+
+
+            const cantidadDias =
+                new Date(
+                    anioActual,
+                    mesActual + 1,
+                    0
+                ).getDate();
+
+
+
+            /* ESPACIOS */
+
+            for (
+                let i = 0;
+                i < primerDia;
+                i++
+            ) {
+
+                const espacio =
+                    document.createElement("div");
+
+                espacio.style.height =
+                    "32px";
+
+                diasCalendario.appendChild(
+                    espacio
+                );
+
+            }
+
+
+
+            /* DÍAS */
+
+            for (
+                let dia = 1;
+                dia <= cantidadDias;
+                dia++
+            ) {
+
+                const elemento =
+                    document.createElement("div");
+
+
+                elemento.textContent =
+                    dia;
+
+
+                elemento.className =
+                    "dia-calendario";
+
+
+                elemento.addEventListener(
+                    "click",
+                    function() {
+
+
+                        document
+                            .querySelectorAll(
+                                ".dia-calendario"
+                            )
+                            .forEach(
+                                function(
+                                    otroDia
+                                ) {
+
+                                    otroDia.classList.remove(
+                                        "dia-seleccionado"
+                                    );
+
+                                }
+                            );
+
+
+                        this.classList.add(
+                            "dia-seleccionado"
+                        );
+
+                    }
+                );
+
+
+                diasCalendario.appendChild(
+                    elemento
+                );
+
+            }
+
+
+            selectorMes.value =
+                mesActual;
+
+
+            selectorAnio.value =
+                anioActual;
+
+            mostrarFestividades(mesActual);
+
+        }
+
+
+
+        /* MES ANTERIOR */
+
+        function mesAnterior() {
+
+            mesActual--;
+
+
+            if (mesActual < 0) {
+
+                mesActual = 11;
+
+                anioActual--;
+
+            }
+
+
+            selectorMes.value =
+                mesActual;
+
+
+            selectorAnio.value =
+                anioActual;
+
+
+            actualizarCalendario();
+
+        }
+
+
+
+        /* MES SIGUIENTE */
+
+        function mesSiguiente() {
+
+            mesActual++;
+
+
+            if (mesActual > 11) {
+
+                mesActual = 0;
+
+                anioActual++;
+
+            }
+
+
+            selectorMes.value =
+                mesActual;
+
+
+            selectorAnio.value =
+                anioActual;
+
+
+            actualizarCalendario();
+
+        }
+
+
+
+        /* INICIAR CALENDARIO */
+
+        selectorMes.value =
+            mesActual;
+
+
+        selectorAnio.value =
+            anioActual;
+
+
+        actualizarCalendario();
+
+
+    </script>
+   <script src="JavaScript/slider-carrusel.js.js" defer></script>
+
+    <script src="JavaScript/idioma Pagina de inicio.js"></script>
+    <script src="JavaScript/mensaje-personalizado.js"></script>
+    <script src="JavaScript/menu-desplegable.js" defer></script>
+</body>
+
+</html>

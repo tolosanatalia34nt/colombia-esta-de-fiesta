@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colombia | Colombia Está de Fiesta</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fffdf6;
+            color: #222222;
+            line-height: 1.7;
+        }
+        img { max-width: 100%; display: block; }
+
+        /* ENCABEZADO - MISMA LÍNEA VISUAL DEL PROYECTO */
+        .encabezado {
+            width: 100%;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            background-color: #ffffff;
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, #fcd116 0 50%, #003893 50% 75%, #ce1126 75%) 1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo img { width: 150px; height: auto; object-fit: contain; }
+        .menu { display: flex; align-items: center; gap: 25px; }
+        .menu a {
+            text-decoration: none;
+            color: #222222;
+            padding: 8px 0;
+            font-size: 16px;
+            transition: color .3s ease;
+        }
+        .menu a:hover, .menu a.activo { color: #e91e63; }
+        .menu a.activo {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 6px;
+        }
+
+        /* BANNER */
+        .hero {
+            width: 95%;
+            max-width: 1500px;
+            height: 510px;
+            margin: 40px auto 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 7px;
+            background: linear-gradient(120deg, #fcd116, #f08a24, #e94b72, #267a67);
+        }
+        .hero img { width: 100%; height: 100%; object-fit: cover; }
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 100%; height: 55%;
+            background: linear-gradient(transparent, rgba(0,0,0,.72));
+        }
+        .hero-texto {
+            position: absolute;
+            left: 45px; bottom: 35px;
+            color: #ffffff;
+            z-index: 2;
+        }
+        .hero-texto h1 { font-size: 48px; line-height: 1.15; }
+        .hero-texto p { margin-top: 8px; font-size: 20px; }
+
+        .contenedor { width: 90%; max-width: 1200px; margin: auto; }
+        section { padding: 70px 0; border-bottom: 1px solid #eeeeee; }
+        section h2 {
+            text-align: center;
+            position: relative;
+            font-size: 34px;
+            margin-bottom: 18px;
+            font-weight: 600;
+            color: #222222;
+        }
+        section h2::after {
+            content: "";
+            display: block;
+            width: 72px;
+            height: 5px;
+            margin: 13px auto 0;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #fcd116 0 50%, #003893 50% 75%, #ce1126 75%);
+        }
+        .intro {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            color: #555555;
+            font-size: 16px;
+        }
+
+        /* DATOS CURIOSOS */
+        .datos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            margin-top: 38px;
+        }
+        .dato {
+            border: 1px solid #eeeeee;
+            border-radius: 7px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 8px 22px rgba(30, 50, 30, .08);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .dato:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(30, 50, 30, .14); }
+        .dato-imagen {
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 62px;
+        }
+        .dato-imagen img { width: 100%; height: 100%; object-fit: cover; }\n        .dato-contenido { padding: 22px; }
+        .dato-contenido h3 { font-size: 20px; margin-bottom: 10px; color: #222222; }
+        .dato-contenido p { font-size: 15px; color: #555555; text-align: left; }
+        .dato-numero { color: #d64a2f; font-weight: bold; font-size: 14px; letter-spacing: 1px; }
+
+        /* REGIONES */
+        .regiones-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+        .region {
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 7px;
+            background: linear-gradient(145deg, #ffffff, #fffaf0);
+            box-shadow: 0 6px 18px rgba(30, 50, 30, .06);
+        }
+        .region h3 { font-size: 19px; margin-bottom: 8px; color: #087e70; }
+        .region p { color: #555555; font-size: 15px; text-align: left; }
+
+        /* CULTURA Y GASTRONOMÍA */
+        .bloque-doble {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 35px;
+        }
+        .panel {
+            padding: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #fff0c2, #ffe1d6);
+            border: 1px solid #f4d7b8;
+        }
+        .panel:nth-child(2) { background: linear-gradient(135deg, #dff3e4, #e0efff); border-color: #cfe4d8; }
+        .panel h3 { font-size: 23px; margin-bottom: 12px; }
+        .panel p, .panel li { color: #555555; font-size: 15px; text-align: left; }
+        .panel ul { padding-left: 20px; }
+        .panel li { margin: 8px 0; }
+
+        /* CIERRE */
+        .frase {
+            margin: 55px 0 20px;
+            padding: 42px 30px;
+            text-align: center;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #fcd116 0%, #f8a33c 35%, #e85d75 68%, #4b8f78 100%);
+        }
+        .frase h2 { margin-bottom: 10px; }
+        .frase p { max-width: 750px; margin: auto; color: #332b25; }
+        .frase h2 { color: #222222; }
+
+        /* REFERENCIAS */
+        .referencias {
+            margin: 45px 0;
+            padding: 35px;
+            background: linear-gradient(135deg, #173f35, #1f5b63 60%, #24456b);
+            color: #ffffff;
+            border-radius: 8px;
+        }
+        .referencias h2 { color: #ffffff; text-align: left; font-size: 27px; }
+        .referencias p { color: #dddddd; font-size: 14px; margin-bottom: 14px; }
+        .referencias ul { padding-left: 20px; }
+        .referencias li { margin: 12px 0; font-size: 14px; }
+        .referencias a { color: #ffd166; overflow-wrap: anywhere; }
+
+        .volver { text-align: center; margin: 40px 0 65px; }
+        .boton-volver {
+            display: inline-block;
+            background: linear-gradient(90deg, #003893, #ce1126);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 25px;
+            border-radius: 5px;
+            transition: background .3s ease;
+        }
+        .boton-volver:hover { background: #444444; }
+
+        footer {
+            background: linear-gradient(90deg, #173f35, #183f65);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        footer p { color: #dddddd; margin: 5px 0; }
+
+        @media (max-width: 900px) {
+            .encabezado { padding: 18px 30px; }
+            .datos-grid, .regiones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .encabezado { flex-direction: column; gap: 14px; padding: 18px; }
+            .menu { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .hero { height: 350px; margin-top: 25px; }
+            .hero-texto { left: 20px; bottom: 20px; }
+            .hero-texto h1 { font-size: 30px; }
+            .hero-texto p { font-size: 16px; }
+            .contenedor { width: 92%; }
+            section { padding: 48px 0; }
+            section h2 { font-size: 28px; }
+            .datos-grid, .regiones-grid, .bloque-doble { grid-template-columns: 1fr; }
+            .dato-imagen { height: 180px; }\n            .dato-imagen img { width: 100%; height: 100%; object-fit: cover; }
+            .referencias { padding: 25px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="encabezado" id="inicio">
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Colombia Está de Fiesta">
+            </a>
+        </div>
+        <nav class="menu" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="#curiosidades">Festividades</a>
+            <a href="colombia.html" class="activo">Colombia</a>
+            <a href="#referencias">Referencias</a>
+        </nav>
+
+        <div class="selector-idioma">
+      <select id="selector-idioma" aria-label="Seleccionar idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+
+    </header>
+
+    <section class="hero">
+        <img src="images/Colombia/Collage Vibrante de Colombia.png" alt="Paisaje colombiano">
+        <div class="hero-texto">
+            <h1>Colombia</h1>
+            <p>Un país de regiones, biodiversidad y culturas extraordinarias</p>
+        </div>
+    </section>
+
+    <main class="contenedor">
+        <section>
+             <h2>Un país lleno de sorpresas</h2>
+            <p class="intro">
+                Colombia está ubicada en el extremo noroccidental de América del Sur.
+                Su geografía reúne montañas, selvas, llanuras, costas y una enorme variedad
+                de expresiones culturales. Cada región tiene paisajes, sabores, sonidos y
+                tradiciones que hacen parte de la identidad del país.
+            </p>
+        </section>
+
+        <section id="curiosidades">
+            <h2>Datos curiosos de Colombia</h2>
+            <p class="intro">Pequeños datos que muestran por qué Colombia es un territorio tan especial.</p>
+
+            <div class="datos-grid">
+                <article class="dato">
+                    <div class="dato-imagen"><img src="images/Colombia/Aves exóticas en paisaje andino.png" alt="Paisaje colombiano"></div>
+                    <div class="dato-contenido">
+                        <span class="dato-numero"> BIODIVERSIDAD</span>
+                        <h3>Un paraíso para las aves</h3>
+                        <p>Colombia ocupa el primer lugar mundial en diversidad de aves. Sus ecosistemas permiten que convivan especies residentes y migratorias.</p>
+                    </div>
+                </article>
+
+                <article class="dato">
+                    <div class="dato-imagen"><img src="images/Colombia/Paraíso tropical con ballena saltando.png" alt="Paisaje colombiano"></div>
+                    <div class="dato-contenido">
+                        <span class="dato-numero">GEOGRAFÍA</span>
+                        <h3>Dos océanos en un mismo país</h3>
+                        <p>Colombia tiene costas sobre el mar Caribe y el océano Pacífico, una característica que enriquece sus paisajes y ecosistemas marinos.</p>
+                    </div>
+                </article>
+
+                <article class="dato">
+                    <div class="dato-imagen">
+                        <img src="images/Colombia/Orquídeas bajo el sol de montaña.png" alt="Orquídeas colombianas">
+                    </div>
+                    <div class="dato-contenido">
+                        <span class="dato-numero">FLORA</span>
+                        <h3>El reino de las orquídeas</h3>
+                        <p>El país es reconocido por tener la mayor diversidad de orquídeas del mundo. La Cattleya trianae es la flor nacional.</p>
+                    </div>
+                </article>
+
+                <article class="dato">
+                    <div class="dato-imagen"><img src="images/Colombia/Panorama Dorado de los Andes Colombianos.png" alt="Paisaje colombiano"></div>
+                    <div class="dato-contenido">
+                        <span class="dato-numero">MONTAÑAS</span>
+                        <h3>Los Andes se dividen en tres cordilleras</h3>
+                        <p>En territorio colombiano, la cordillera de los Andes se ramifica en tres grandes cadenas: Occidental, Central y Oriental.</p>
+                    </div>
+                </article>
+
+                <article class="dato">
+                   <div class="dato-imagen"><img src="images/Colombia/Café colombiano al amanecer.png" alt="Paisaje colombiano"></div>
+                    <div class="dato-contenido">
+                        <span class="dato-numero">TRADICIÓN</span>
+                        <h3>El café es parte de nuestra identidad</h3>
+                        <p>El Paisaje Cultural Cafetero, ubicado principalmente en la región andina, fue reconocido por la UNESCO como Patrimonio Mundial.</p>
+                    </div>
+                </article>
+
+                <article class="dato">
+                   <div class="dato-imagen"><img src="images/Colombia/Colombia en Ritmo y Color.png" alt="Paisaje colombiano"></div>
+                    <div class="dato-contenido">
+                        <span class="dato-numero">CULTURA</span>
+                        <h3>Muchos ritmos, muchas historias</h3>
+                        <p>Cumbia, vallenato, joropo, currulao y bambuco son algunas de las expresiones musicales que reflejan la diversidad regional.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="regiones">
+            <h2>Seis regiones, una Colombia</h2>
+            <p class="intro">La diversidad geográfica y cultural del país suele organizarse en seis grandes regiones naturales.</p>
+            <div class="regiones-grid">
+                <article class="region">
+                    <h3>Región Caribe</h3>
+                    <p>Con playas, desiertos, ciénagas y una fuerte tradición musical. Aquí se encuentran expresiones como la cumbia y el vallenato.</p>
+                </article>
+                <article class="region">
+                    <h3>Región Andina</h3>
+                    <p>Se caracteriza por sus montañas, valles y ciudades. Reúne una gran variedad de climas, cultivos y tradiciones.</p>
+                </article>
+                <article class="region">
+                    <h3>Región Pacífica</h3>
+                    <p>Es reconocida por sus selvas húmedas, ríos, manglares y manifestaciones culturales de profunda herencia afrocolombiana.</p>
+                </article>
+                <article class="region">
+                    <h3>Región Orinoquía</h3>
+                    <p>Sus extensas sabanas y paisajes llaneros están ligados a la ganadería, el joropo y una relación estrecha con los ríos.</p>
+                </article>
+                <article class="region">
+                    <h3>Región Amazónica</h3>
+                    <p>Hace parte de la gran Amazonía. Sus selvas albergan una extraordinaria diversidad biológica y cultural.</p>
+                </article>
+                <article class="region">
+                    <h3>Región Insular</h3>
+                    <p>Incluye islas como San Andrés, Providencia y Santa Catalina, con ecosistemas marinos y una identidad cultural propia.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="cultura">
+            <h2>Sabores y tradiciones que nos representan</h2>
+            <p class="intro">La identidad colombiana también se descubre en la cocina, la música, las celebraciones y las formas de compartir.</p>
+            <div class="bloque-doble">
+                <article class="panel">
+                    <h3>Una gastronomía diversa</h3>
+                    <ul>
+                        <li>Arepa: presente en distintas regiones, con preparaciones y sabores propios.</li>
+                        <li>Ajiaco: sopa tradicional asociada especialmente con Bogotá y Cundinamarca.</li>
+                        <li>Bandeja paisa: plato representativo de Antioquia y la región paisa.</li>
+                        <li>Sancocho: preparación tradicional que cambia según la región y sus ingredientes.</li>
+                        <li>Arepa de huevo: una de las preparaciones más conocidas de la región Caribe.</li>
+                    </ul>
+                </article>
+                <article class="panel">
+                    <h3>Fiestas que cuentan historias</h3>
+                    <ul>
+                        <li>Carnaval de Barranquilla: una de las celebraciones culturales más reconocidas del país.</li>
+                        <li>Feria de las Flores: tradición emblemática de Medellín.</li>
+                        <li>Festival de la Leyenda Vallenata: celebra la música vallenata en Valledupar.</li>
+                        <li>Feria de Cali: destaca la salsa y las expresiones culturales del Valle del Cauca.</li>
+                        <li>Carnaval de Negros y Blancos: una gran celebración cultural de Pasto.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <div class="frase">
+            <h2>Colombia se vive y se celebra</h2>
+            <p>Conocer sus regiones, proteger su naturaleza y valorar sus tradiciones es una forma de reconocer la riqueza de un país construido por muchas culturas.</p>
+        </div>
+
+        <section id="referencias" class="referencias">
+            <h2>Referencias y fuentes de consulta</h2>
+            <p>Fuentes consultadas para elaborar los datos y contenidos de esta página:</p>
+            <ul>
+                <li><a href="https://www.minambiente.gov.co/colombia-segundo-pais-del-mundo-con-mas-datos-publicos-sobre-biodiversidad/" target="_blank" rel="noopener">Ministerio de Ambiente y Desarrollo Sostenible. Colombia, segundo país del mundo con más datos públicos sobre biodiversidad (2025).</a></li>
+                <li><a href="https://colombia.co/pais-colombia/geografia-y-medio-ambiente/la-riqueza-de-la-fauna-colombiana-en-cifras" target="_blank" rel="noopener">Marca País Colombia. La riqueza de la fauna colombiana en cifras.</a></li>
+                <li><a href="https://www.minambiente.gov.co/" target="_blank" rel="noopener">Ministerio de Ambiente y Desarrollo Sostenible de Colombia.</a></li>
+                <li><a href="https://ich.unesco.org/" target="_blank" rel="noopener">UNESCO. Patrimonio Cultural Inmaterial.</a></li>
+                <li><a href="https://whc.unesco.org/" target="_blank" rel="noopener">UNESCO. Lista del Patrimonio Mundial.</a></li>
+            </ul>
+        </section>
+
+        <div class="volver">
+</div>
+    </main>
+
+    <footer>
+        <h3>Colombia Está de Fiesta</h3>
+        <p>Un país, muchas formas de celebrar.</p>
+        <p>© 2026 Colombia Está de Fiesta</p>
+    </footer>
+
+        <script src="JavaScript/idioma Colombia.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carnaval de Barranquilla | Colombia Está de Fiesta</title>
+
+    <style>
+
+        /* =========================================
+           CONFIGURACIÓN GENERAL
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff8ed;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+
+        /* =========================================
+           MENÚ PRINCIPAL
+        ========================================= */
+
+        .barra-navegacion {
+            width: 100%;
+            background-color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 15px 7%;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+        .logo img {
+            width: 170px;
+            height: auto;
+            display: block;
+        }
+
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+
+            font-size: 16px;
+            font-weight: 500;
+
+            position: relative;
+
+            padding: 8px 0;
+
+            transition: color 0.3s ease;
+        }
+
+
+        .menu a:hover {
+            color: #e91e63;
+        }
+
+
+        .menu a.activo {
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+
+        .menu a.activo::after {
+            content: "";
+
+            position: absolute;
+
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+            height: 2px;
+
+            background-color: #e91e63;
+        }
+
+
+        /* =========================================
+           ENCABEZADO
+        ========================================= */
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #f5a623,
+                #e91e63
+            );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 80px 20px;
+        }
+
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+
+        .hero p {
+            font-size: 20px;
+
+            max-width: 700px;
+
+            margin: auto;
+
+            text-align: center;
+        }
+
+
+        /* =========================================
+           CONTENEDOR
+        ========================================= */
+
+        .contenedor {
+            width: 94%;
+            max-width: 1550px;
+            margin: auto;
+        }
+
+        /* Fecha y ubicación: dos tarjetas amplias en toda la página */
+        #fecha .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            width: 100%;
+            max-width: none;
+            margin-top: 30px;
+            align-items: stretch;
+        }
+
+        #fecha .tarjeta {
+            width: 100%;
+            min-width: 0;
+        }
+
+        #fecha .tarjeta .icono {
+            height: 280px;
+        }
+
+        #fecha .tarjeta .icono img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+
+        section h2 {
+            color: #e91e63;
+
+            font-size: 34px;
+
+            margin-bottom: 20px;
+        }
+
+
+        section h3 {
+            color: #e67e22;
+
+            font-size: 24px;
+
+            margin-top: 20px;
+
+            margin-bottom: 10px;
+        }
+
+
+        /* =========================================
+           RECONOCIMIENTO INTERNACIONAL
+        ========================================= */
+
+        .destacado {
+            background: linear-gradient(
+                135deg,
+                #fff0c2,
+                #ffe0e9
+            );
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            margin-top: 30px;
+        }
+
+
+        .reconocimiento {
+            display: flex;
+
+            align-items: center;
+
+            gap: 35px;
+        }
+
+
+        .imagen-reconocimiento {
+            width: 40%;
+
+            flex-shrink: 0;
+        }
+
+
+        .imagen-reconocimiento img {
+            width: 100%;
+
+            height: 280px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            display: block;
+
+            box-shadow:
+                0 6px 18px rgba(0,0,0,0.15);
+        }
+
+
+        .texto-reconocimiento {
+            width: 60%;
+
+            text-align: left;
+        }
+
+
+        .texto-reconocimiento h3 {
+            margin-top: 0;
+
+            color: #e91e63;
+
+            font-size: 28px;
+        }
+
+
+        .texto-reconocimiento p {
+            text-align: left;
+
+            word-spacing: normal;
+
+            letter-spacing: normal;
+        }
+
+
+        /* =========================================
+           TARJETAS
+        ========================================= */
+
+        .tarjetas {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 25px;
+
+            margin-top: 30px;
+
+            align-items: start;
+        }
+
+
+        .tarjeta {
+            background-color: white;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.08);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+            min-width: 0;
+        }
+
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.12);
+        }
+
+
+        /* =========================================
+           IMÁGENES DE LAS TARJETAS
+        ========================================= */
+
+        .tarjeta .icono {
+            width: 100%;
+
+            height: 220px;
+
+            margin: 0;
+
+            padding: 0;
+
+            overflow: hidden;
+        }
+
+
+        .tarjeta .icono img {
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+        }
+
+
+        .tarjeta h3 {
+            margin: 18px 20px 10px 20px;
+
+            color: #e91e63;
+
+            font-size: 20px;
+
+            line-height: 1.4;
+        }
+
+
+        .tarjeta p {
+            margin: 0 20px 20px 20px;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            text-align: left;
+        }
+
+
+        /* =========================================
+           HISTORIA
+        ========================================= */
+
+        .historia {
+            border-left: 5px solid #e91e63;
+
+            padding-left: 25px;
+
+            margin-top: 30px;
+        }
+
+
+        .historia-item {
+            margin-bottom: 25px;
+        }
+
+
+        .historia-item strong {
+            color: #e91e63;
+
+            font-size: 21px;
+        }
+
+
+        /* =========================================
+           VESTUARIO
+        ========================================= */
+
+        .lista-vestuario {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-top: 30px;
+        }
+
+
+        .elemento-vestuario {
+            background-color: white;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 3px 10px rgba(0,0,0,0.07);
+        }
+
+
+        .elemento-vestuario img {
+            width: 100%;
+
+            height: 170px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+
+            display: block;
+
+            margin-bottom: 15px;
+        }
+
+
+        .elemento-vestuario p {
+            text-align: center;
+
+            margin: 0;
+
+            font-weight: bold;
+
+            color: #e91e63;
+        }
+
+
+        /* =========================================
+           REFERENCIAS
+        ========================================= */
+
+        .referencias {
+            background-color: #222;
+
+            color: white;
+
+            padding: 50px;
+
+            border-radius: 20px;
+
+            margin: 50px 0;
+        }
+
+
+        .referencias h2 {
+            color: #ffd166;
+        }
+
+
+        .referencias a {
+            color: #ffd166;
+
+            word-break: break-word;
+        }
+
+
+        .referencias li {
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================================
+           BOTÓN VOLVER
+        ========================================= */
+
+        .volver {
+            text-align: center;
+
+            margin: 40px 0;
+        }
+
+
+        .boton-volver {
+            display: inline-block;
+
+            background-color: #e91e63;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 12px 28px;
+
+            border-radius: 25px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .boton-volver:hover {
+            background-color: #c2185b;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            background-color: #111;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+
+        footer p {
+            text-align: center;
+
+            margin: 5px 0;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .tarjetas,
+            #fecha .tarjetas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px;
+            }
+
+
+            .lista-vestuario {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .barra-navegacion {
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+
+            .menu {
+                gap: 18px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+
+            .reconocimiento {
+                flex-direction: column;
+            }
+
+
+            .imagen-reconocimiento,
+            .texto-reconocimiento {
+                width: 100%;
+            }
+
+
+            .imagen-reconocimiento img {
+                height: auto;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .tarjetas,
+            #fecha .tarjetas {
+                grid-template-columns: 1fr;
+            }
+
+            #fecha .tarjeta .icono {
+                height: 240px;
+            }
+
+
+            .lista-vestuario {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         MENÚ PRINCIPAL
+    ========================================= -->
+
+    <header class="barra-navegacion">
+
+
+        <div class="logo">
+
+            <!-- EL LOGO REGRESA AL INICIO -->
+
+            <a href="index.html">
+
+                <img
+                    src="images/logo.png"
+                    alt="Colombia Está de Fiesta">
+
+            </a>
+
+        </div>
+
+
+        <nav class="menu">
+
+
+            <!-- INICIO -->
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+
+            <!-- FESTIVIDADES -->
+
+            <a
+                href="carnaval-barranquilla.html"
+                class="activo">
+
+                Festividades
+
+            </a>
+
+
+            <!-- COLOMBIA -->
+
+            <a href="colombia.html">
+
+                Colombia
+
+            </a>
+
+
+            <!-- IDIOMA -->
+
+           <div class="selector-idioma">
+      <select id="selector-idioma" aria-label="Seleccionar idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <section class="hero">
+
+        <h1>
+            Carnaval de Barranquilla
+        </h1>
+
+        <p>
+            Cultura, alegría y tradición del Caribe colombiano
+        </p>
+
+    </section>
+
+
+    <main class="contenedor">
+
+
+        <!-- =========================================
+             ¿QUÉ ES?
+        ========================================= -->
+
+        <section id="que-es">
+
+            <h2>
+                ¿Qué es el Carnaval de Barranquilla?
+            </h2>
+
+
+            <p>
+                El Carnaval de Barranquilla es una de las celebraciones
+                culturales y folclóricas más importantes de Colombia.
+                Es una fiesta en la que convergen diferentes manifestaciones
+                de la cultura del Caribe colombiano mediante la música,
+                los bailes, disfraces, comparsas, máscaras, carrozas,
+                cantos y representaciones teatrales.
+            </p>
+
+
+            <p>
+                La riqueza cultural de la región Caribe surge de la
+                combinación de tradiciones indígenas, africanas y europeas
+                que, con el paso del tiempo, se fusionaron en las expresiones
+                culturales de la región.
+            </p>
+
+
+            <div class="destacado">
+
+
+                <div class="reconocimiento">
+
+
+                    <div class="imagen-reconocimiento">
+
+                        <img
+                            src="images/internacional.png"
+                            alt="Reconocimiento internacional del Carnaval">
+
+                    </div>
+
+
+                    <div class="texto-reconocimiento">
+
+
+                        <h3>
+                            Reconocimiento internacional
+                        </h3>
+
+
+                        <p>
+                            El Carnaval de Barranquilla fue reconocido por
+                            la UNESCO en el año 2003 como Obra Maestra del
+                            Patrimonio Oral e Inmaterial de la Humanidad.
+                        </p>
+
+
+                        <p>
+                            Posteriormente, en 2008, fue inscrito en la
+                            Lista Representativa del Patrimonio Cultural
+                            Inmaterial de la Humanidad.
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             FECHA Y UBICACIÓN
+        ========================================= -->
+
+        <section id="fecha">
+
+            <h2>
+                Fecha y ubicación
+            </h2>
+
+
+            <div class="tarjetas">
+
+
+                <div class="tarjeta">
+
+
+                    <div class="icono">
+
+                        <img
+                            src="images/POST- carnaval de barranquilla.jpg"
+                            alt="Calendario">
+
+                    </div>
+
+
+                    <h3>
+                        Fecha
+                    </h3>
+
+
+                    <p>
+                        El Carnaval se celebra cada año durante los cuatro
+                        días que preceden al Miércoles de Ceniza. Por esta
+                        razón, la fecha cambia cada año de acuerdo con el
+                        calendario religioso.
+                    </p>
+
+
+                    <p>
+                        Las principales actividades se realizan durante
+                        el sábado, domingo, lunes y martes de Carnaval.
+                    </p>
+                    <p>En el 2027 estas seran las fechas que estaran programadas para ese año</p>
+                    <p> 
+                        - Sábado 6 de febrero: Batalla de Flores por la Vía 40, desfile del Rey Momo, Batalla de Flores Sonia Osorio y actividades como ¡Baila la Calle! y Carnavalada.
+                     </p>
+                      <p> 
+                        - Domingo 7 de febrero: Gran Parada de Tradición y Folclor, Festival de Orquestas, Gran Parada de la Salvaguardia y la Tradición, Festival de Letanías y Encuentro de Comedias.
+                      </p>
+                       <p> 
+                        - Lunes 8 de febrero: Gran Parada de Comparsas por la Vía 40, Carnaval de los Niños por la Calle 84 y eventos de música tradicional.
+                       </p>
+                        <p> 
+                       - Martes 9 de febrero: Desfile y entierro de Joselito, Carnaval de la 84 y Conquista del Carnaval, que marcan el cierre de la celebración.
+                        Durante los cuatro días, Barranquilla se llenará de música, danzas tradicionales, carrozas, comparsas, disfraces y conciertos en diferentes sectores de la ciudad.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Mapa barranquilla.png"
+                            alt="Ubicación de Barranquilla">
+
+                    </div>
+
+
+                    <h3>
+                        Programación de los pre carnavales 2027
+                    </h3>
+
+
+                    <p>
+                       -Lectura del Bando: Ceremonia folclórica que marca oficialmente el inicio del Carnaval. Incluye entrega simbólica de las llaves de la ciudad y show con artistas de alto nivel.
+                    </p>
+
+                    <p>
+                       -Noche de Tambó: Eventos itinerantes donde reinan los tambores, la cumbia, los grupos folclóricos y el sabor popular.
+                    </p>
+                    <p>
+                       -Coronación de los Reyes Infantiles y Reinas Populares: Celebraciones llenas de música y tradición en barrios, centros comerciales y plazas.
+                    </p>
+                    <p>
+                      - Festival de Cumbia, letanías y decimeros: Actividades culturales que resaltan la tradición oral y musical del Caribe.
+                    </p>
+                    <p>
+                        -Eventos en el Malecón del Río: El Gran Malecón se convierte en escenario para exposiciones, muestras folclóricas, conversatorios, conciertos y más.
+                    </p>
+                    <p>
+                       -Guacherna Gay y Guacherna Fluvial: Desfiles alegres, incluyentes y vibrantes que forman parte de la diversidad del Carnaval.
+                    </p>
+                    <p>
+                       -Festival de Comedias y Tronos Carnavaleros: Espacios para el humor, la sátira, el teatro popular y las coronaciones locales.
+                    </p>
+                    <p>
+                      -Río de Tradiciones: Muestras itinerantes que llevan el carnaval a cada rincón de la ciudad.
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             HISTORIA
+        ========================================= -->
+
+        <section id="historia">
+
+            <h2>
+                Historia
+            </h2>
+
+
+            <p>
+                El Carnaval de Barranquilla tiene sus antecedentes en las
+                festividades carnavalescas que llegaron de España a América.
+                Con el tiempo, estas tradiciones se fusionaron con las
+                culturas indígenas y africanas presentes en el Caribe
+                colombiano.
+            </p>
+
+
+            <p>
+                Sus antecedentes se remontan al periodo colonial y las
+                diferentes expresiones carnavalescas se fueron consolidando
+                en Barranquilla hasta adquirir una identidad propia.
+            </p>
+
+
+            <div class="historia">
+
+
+                <div class="historia-item">
+
+                    <strong>1888</strong>
+
+                    <p>
+                        Aparece la figura del Rey Momo.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>1899</strong>
+
+                    <p>
+                        Se crea el cargo de Presidente del Carnaval
+                        y una junta organizadora.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>1903</strong>
+
+                    <p>
+                        Se realiza la primera Batalla de Flores.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>1918</strong>
+
+                    <p>
+                        Alicia Lafaurie Roncallo es elegida como
+                        la primera Reina del Carnaval.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>1967</strong>
+
+                    <p>
+                        Nace la Gran Parada de Tradición.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>1974</strong>
+
+                    <p>
+                        Se realiza la primera Guacherna, impulsada
+                        por Esther Forero.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>2000</strong>
+
+                    <p>
+                        Se crea la Gran Parada de Comparsas.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>2001</strong>
+
+                    <p>
+                        El Carnaval de Barranquilla es declarado
+                        Patrimonio Cultural de la Nación mediante
+                        la Ley 706 de 2001.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>2003</strong>
+
+                    <p>
+                        La UNESCO lo reconoce como Obra Maestra
+                        del Patrimonio Oral e Inmaterial de la Humanidad.
+                    </p>
+
+                </div>
+
+
+                <div class="historia-item">
+
+                    <strong>2008</strong>
+
+                    <p>
+                        Es inscrito en la Lista Representativa del
+                        Patrimonio Cultural Inmaterial de la Humanidad.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             MÚSICA
+        ========================================= -->
+
+        <section id="musica">
+
+            <h2>
+                Música
+            </h2>
+
+
+            <p>
+                La música es un componente fundamental del Carnaval.
+                A través de ella se transmiten y preservan diferentes
+                tradiciones y formas de expresión características
+                de la cultura del Caribe colombiano.
+            </p>
+
+
+            <div class="tarjetas">
+
+
+                <div class="tarjeta">
+
+
+                    <div class="icono">
+
+                        <img
+                            src="images/cumbia carnaval de barranquilla.jpeg"
+                            alt="Cumbia">
+
+                    </div>
+
+
+                    <h3>
+                        Cumbia
+                    </h3>
+
+
+                    <p>
+                        Es uno de los ritmos más destacados del Carnaval
+                        y de la región Caribe colombiana.
+                    </p>
+
+
+                </div>
+
+
+                <div class="tarjeta">
+
+
+                    <div class="icono">
+
+                        <img
+                            src="images/puya barranquilla-colombia.webp"
+                            alt="Puya">
+
+                    </div>
+
+
+                    <h3>
+                        Puya
+                    </h3>
+
+
+                    <p>
+                        Es un ritmo tradicional de carácter rápido y festivo
+                        utilizado en diferentes danzas y manifestaciones
+                        del Carnaval.
+                    </p>
+
+
+                </div>
+
+
+                <div class="tarjeta">
+
+
+                    <div class="icono">
+
+                        <img
+                            src="images/porro barranquilla.jpg"
+                            alt="Porro">
+
+                    </div>
+
+
+                    <h3>
+                        Porro
+                    </h3>
+
+
+                    <p>
+                        Es otro de los ritmos tradicionales de la región
+                        Caribe que forma parte de las expresiones musicales
+                        relacionadas con la festividad.
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             DANZAS
+        ========================================= -->
+
+        <section id="danzas">
+
+            <h2>
+                Danzas
+            </h2>
+
+
+            <p>
+                Las danzas representan diferentes historias, personajes
+                y tradiciones de la cultura Caribe.
+            </p>
+
+
+            <div class="tarjetas">
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/danza del garabato vestibal de barranquilla.jpg"
+                            alt="Danza del Garabato">
+
+                    </div>
+
+                    <h3>
+                        Danza del Garabato
+                    </h3>
+
+                    <p>
+                        Representa simbólicamente la lucha entre la vida
+                        y la muerte.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Danza del Congo barranquilla.webp"
+                            alt="Danza del Congo">
+
+                    </div>
+
+                    <h3>
+                        Danza del Congo
+                    </h3>
+
+                    <p>
+                        Es una de las expresiones tradicionales más
+                        representativas del Carnaval.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/cumbia carnaval de barranquilla.jpeg"
+                            alt="Cumbia">
+
+                    </div>
+
+                    <h3>
+                        Cumbia
+                    </h3>
+
+                    <p>
+                        Los bailarines ejecutan movimientos propios
+                        de este tipo de música.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/micos y micas_barranquilla.jpeg"
+                            alt="Micos y Micas">
+
+                    </div>
+
+                    <h3>
+                        Micos y Micas
+                    </h3>
+
+                    <p>
+                        Expresión dancística de tradición popular.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Paloteo barranquilla.jpeg"
+                            alt="Paloteo">
+
+                    </div>
+
+                    <h3>
+                        Paloteo
+                    </h3>
+
+                    <p>
+                        Danza que se caracteriza por el uso de palos
+                        en la realización de la coreografía.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             PERSONAJES
+        ========================================= -->
+
+        <section id="personajes">
+
+            <h2>
+                Personajes
+            </h2>
+
+
+            <div class="tarjetas">
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Reina del Carnaval.jpg"
+                            alt="Reina del Carnaval">
+
+                    </div>
+
+                    <h3>
+                        Reina del Carnaval
+                    </h3>
+
+                    <p>
+                        Es una de las figuras principales
+                        de la celebración.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/OIP.webp"
+                            alt="Rey Momo">
+
+                    </div>
+
+                    <h3>
+                        Rey Momo
+                    </h3>
+
+                    <p>
+                        Representa el espíritu festivo y popular
+                        del Carnaval.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Marimonda barranquilla_files.jpg"
+                            alt="Marimonda">
+
+                    </div>
+
+                    <h3>
+                        Marimonda
+                    </h3>
+
+                    <p>
+                        Es uno de los disfraces más reconocibles
+                        del Carnaval de Barranquilla.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Monocuco barranquilla.webp"
+                            alt="Monocuco">
+
+                    </div>
+
+                    <h3>
+                        Monocuco
+                    </h3>
+
+                    <p>
+                        Es un personaje tradicional caracterizado
+                        por su ropón, capucha y antifaz.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Negrita Puloy.webp"
+                            alt="Negrita Puloy">
+
+                    </div>
+
+                    <h3>
+                        Negrita Puloy
+                    </h3>
+
+                    <p>
+                        Es uno de los personajes populares vinculados
+                        a las expresiones del Carnaval.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Joselito Carnaval.webp"
+                            alt="Joselito Carnaval">
+
+                    </div>
+
+                    <h3>
+                        Joselito Carnaval
+                    </h3>
+
+                    <p>
+                        Representa simbólicamente el cierre
+                        de la celebración del Carnaval.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             VESTUARIO
+        ========================================= -->
+
+        <section id="vestuario">
+
+            <h2>
+                Vestuario
+            </h2>
+
+
+            <p>
+                El vestuario es una de las características más destacadas
+                del Carnaval. Los trajes utilizados por bailarines,
+                comparsas y personajes están vinculados con las tradiciones
+                que representa cada grupo.
+            </p>
+
+
+            <div class="lista-vestuario">
+
+
+                <div class="elemento-vestuario">
+
+                    <img
+                        src="images/Carnaval de Barranquilla pollera.jpg"
+                        alt="Faldas y polleras">
+
+                    <p>
+                        Faldas y polleras
+                    </p>
+
+                </div>
+
+
+                <div class="elemento-vestuario">
+
+                    <img
+                        src="images/sombreros.jpg"
+                        alt="Sombreros">
+
+                    <p>
+                        Sombreros
+                    </p>
+
+                </div>
+
+
+                <div class="elemento-vestuario">
+
+                    <img
+                        src="images/Máscaras vibrantes del Carnaval de Barranquilla.png"
+                        alt="Máscaras">
+
+                    <p>
+                        Máscaras
+                    </p>
+
+                </div>
+
+
+                <div class="elemento-vestuario">
+
+                    <img
+                        src="images/Plumas de carnaval multicoloras en desfile festivo.png"
+                        alt="Plumas">
+
+                    <p>
+                        Plumas
+                    </p>
+
+                </div>
+
+
+                <div class="elemento-vestuario">
+
+                    <img
+                        src="images/Lentejuelas vibrantes del Carnaval de Barranquilla.png"
+                        alt="Lentejuelas">
+
+                    <p>
+                        Lentejuelas
+                    </p>
+
+                </div>
+
+
+                <div class="elemento-vestuario">
+
+                    <img
+                        src="images/Accesorios vibrantes del Carnaval de Barranquilla.png"
+                        alt="Accesorios">
+
+                    <p>
+                        Accesorios
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             DESFILES
+        ========================================= -->
+
+        <section id="desfiles">
+
+            <h2>
+                Desfiles
+            </h2>
+
+
+            <p>
+                Los desfiles son algunos de los principales eventos
+                del Carnaval y reúnen carrozas, comparsas, disfraces,
+                grupos folclóricos y diversas manifestaciones culturales.
+            </p>
+
+
+            <div class="tarjetas">
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Desfile de Flores en Barranquilla.png"
+                            alt="Batalla de Flores">
+
+                    </div>
+
+                    <h3>
+                        Batalla de Flores
+                    </h3>
+
+                    <p>
+                        Es uno de los eventos más tradicionales.
+                        La primera Batalla de Flores tuvo lugar
+                        en el año 1903.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Gran Parada de Tradición en Barranquilla.png"
+                            alt="Gran Parada de Tradición">
+
+                    </div>
+
+                    <h3>
+                        Gran Parada de Tradición
+                    </h3>
+
+                    <p>
+                        Esta actividad se centra principalmente
+                        en las expresiones tradicionales y folclóricas
+                        del Carnaval.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Danza vibrante del Carnaval multicolor (1).png"
+                            alt="Gran Parada de Comparsas">
+
+                    </div>
+
+                    <h3>
+                        Gran Parada de Comparsas
+                    </h3>
+
+                    <p>
+                        Reúne comparsas que muestran coreografías,
+                        vestuarios elaborados y propuestas creativas
+                        de fantasía.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Rey Momo en carnaval vibrante.png"
+                            alt="Desfile del Rey Momo">
+
+                    </div>
+
+                    <h3>
+                        Desfile del Rey Momo
+                    </h3>
+
+                    <p>
+                        Reúne disfraces creativos, grupos folclóricos
+                        y diversas expresiones populares.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <div class="icono">
+
+                        <img
+                            src="images/Joselito entre flores y lágrimas.png"
+                            alt="Joselito se va con las cenizas">
+
+                    </div>
+
+                    <h3>
+                        Joselito se va con las cenizas
+                    </h3>
+
+                    <p>
+                        Representa el cierre simbólico del Carnaval.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             IMPORTANCIA CULTURAL
+        ========================================= -->
+
+        <section id="importancia">
+
+            <h2>
+                Importancia cultural
+            </h2>
+
+
+            <p>
+                El Carnaval de Barranquilla actúa como un espacio donde
+                se reúnen diversas tradiciones culturales y se transmiten
+                de una generación a otra.
+            </p>
+
+
+            <p>
+                Esta festividad incorpora elementos de culturas indígenas,
+                africanas y europeas, convirtiéndose en una muestra de la
+                diversidad cultural del Caribe colombiano.
+            </p>
+
+
+            <div class="destacado">
+
+                <h3>
+                    Patrimonio Cultural
+                </h3>
+
+
+                <p>
+                    El Carnaval de Barranquilla fue declarado Patrimonio
+                    Cultural de la Nación mediante la Ley 706 de 2001.
+                </p>
+
+
+                <p>
+                    Posteriormente, la UNESCO lo reconoció como una
+                    manifestación del Patrimonio Cultural Inmaterial
+                    de la Humanidad.
+                </p>
+
+            </div>
+
+        </section>
+
+
+      
+    <!-- =========================================
+         PIE DE PÁGINA
+    ========================================= -->
+
+    <footer>
+
+        <p>
+            © 2026 - Colombia Está de Fiesta
+        </p>
+
+        <p>
+            Cultura, tradición y patrimonio de Colombia.
+        </p>
+
+    </footer>
+
+
+    <script src="JavaScript/idioma Carnaval de barranquilla.js"></script>
+
+</body>
+
+</html>
